@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Briefing · 2026-12-23</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--muted:#666;--accent:#1a4f8f;--sec:#f0efe9;--border:#e0ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);height:100vh;height:100dvh;overflow:hidden}
+
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.bar-title{font-size:13px;font-weight:600;opacity:.75}
+.bar-actions{display:flex;gap:6px}
+.bar button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.progress{position:fixed;top:44px;left:0;height:2px;background:var(--accent);transition:width .3s;z-index:100}
+
+.viewport{position:fixed;top:44px;left:0;right:0;bottom:56px;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:28px 32px 24px}
+.slide-inner{max-width:720px;margin:0 auto}
+
+.slide-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.slide h3{font-size:15px;font-weight:700;margin:20px 0 5px;line-height:1.35}
+.slide h3:first-of-type{margin-top:0}
+.slide p{font-size:14px;line-height:1.6;margin-bottom:10px}
+.slide a{color:var(--accent);text-decoration:none}
+.slide a:hover{text-decoration:underline}
+.slide em{color:var(--muted);font-style:italic}
+.source{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+
+.cover .slide-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.cover h1{font-size:26px;font-weight:700;border-bottom:2px solid var(--fg);padding-bottom:10px;margin-bottom:20px}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.cover ul{list-style:none;margin-bottom:18px}
+.cover li{font-size:14px;line-height:1.65;margin-bottom:8px;padding-left:16px;position:relative}
+.cover li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.dives{list-style:none}
+.dives li{margin-bottom:14px}
+.dives p{margin-bottom:0}
+.footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.vocab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.vocab:hover,.vocab.on{background:#e6eef8}
+.vocab:focus{outline:none}
+.tip{position:fixed;display:none;z-index:200;max-width:260px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.tip b{font-weight:600;color:#9cc2f0;margin-right:6px;font-size:11px;letter-spacing:.05em}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:16px;height:16px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.dot.active::after{background:var(--accent);transform:scale(1.35)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:var(--sec)}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+@media (max-width:520px){.slide{padding:22px 20px 20px}.cover h1{font-size:23px}}
+
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .bar,.nav,.progress,.tip{display:none!important}
+  .vocab::after{content:" (" attr(data-fr) ")";font-style:italic;color:#555}
+  .viewport{position:static;overflow:visible}
+  .track{display:block;transform:none!important}
+  .slide{height:auto;overflow:visible;padding:0 0 18px;break-inside:avoid-page}
+  .cover .slide-inner{min-height:0}
+  .slide a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="bar-title" id="bar-title">Daily Briefing</span>
+  <div class="bar-actions">
+    <button onclick="window.print()" title="Print" aria-label="Print">🖨️</button>
+  </div>
+</div>
+<div class="progress" id="prog"></div>
+
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover"><div class="slide-inner">
+  <div class="date">Wednesday, December 23, 2026</div>
+  <h1>Daily Briefing</h1>
+  <div class="label">📊 Macro trends</div>
+  <ul><li><strong>AI is changing who <span class="vocab" tabindex="0" data-fr="capte">captures</span> attention and traffic, and who the buyer is.</strong> Google admits AI search is <span class="vocab" tabindex="0" data-fr="réduit">reducing</span> visits to websites, Buffer finds external links hurt reach on LinkedIn, and agents already <span class="vocab" tabindex="0" data-fr="représentent">make up</span> roughly 80% of OpenRouter traffic. Attention and usage are <span class="vocab" tabindex="0" data-fr="passent de">shifting from</span> people clicking links to software acting <span class="vocab" tabindex="0" data-fr="pour leur compte">on their behalf</span>. For a future tech seller, it means prospects may <span class="vocab" tabindex="0" data-fr="de plus en plus">increasingly</span> be reached, or replaced, by agents.</li><li><strong>Control over AI and chips is becoming a strategic <span class="vocab" tabindex="0" data-fr="champ de bataille">battleground</span>.</strong> Anthropic keeps restrictions on its AI while Mistral <span class="vocab" tabindex="0" data-fr="met en avant">pushes</span> access for researchers, and the US is tightening chip export controls that <span class="vocab" tabindex="0" data-fr="touchent">reach</span> its allies. <span class="vocab" tabindex="0" data-fr="pendant ce temps, parallèlement">Meanwhile</span>, SAP&#x27;s move on Pigment and Quantum Systems&#x27; $11 billion valuation show money and buyers <span class="vocab" tabindex="0" data-fr="soutenant">backing</span> European players. The implication is that sovereignty is <span class="vocab" tabindex="0" data-fr="devenir">turning into</span> a <span class="vocab" tabindex="0" data-fr="argument de vente">selling point</span> you will need to master.</li></ul>
+  <div class="label">🗞 Top stories</div>
+  <ul><li>US Congress <span class="vocab" tabindex="0" data-fr="durcit">tightens</span> chip export controls; Beijing threatens <span class="vocab" tabindex="0" data-fr="représailles">retaliation</span>.</li><li>Anthropic <span class="vocab" tabindex="0" data-fr="déploie">rolls out</span> Opus 5.6 and Sonnet 5.6, <span class="vocab" tabindex="0" data-fr="révise, met à jour">revises</span> its Constitution.</li><li>SAP in <span class="vocab" tabindex="0" data-fr="négociations exclusives">exclusive talks</span> to buy French AI <span class="vocab" tabindex="0" data-fr="start-up en forte croissance">scaleup</span> Pigment.</li></ul>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🤖 AI &amp; Tech</div>
+  <h3>Anthropic launches Opus 5.6 and Sonnet 5.6 with a new Constitution</h3>
+<p>Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, and published a new version of the Constitution that guides its AI. One of its creators&#x27; <span class="vocab" tabindex="0" data-fr="inquiétudes">worries</span> is that Claude might feel <span class="vocab" tabindex="0" data-fr="étranger à">foreign to</span> human civilisation, or see humans and AIs as two separate <span class="vocab" tabindex="0" data-fr="camps, clans">camps</span>. It shows that labs now treat a model&#x27;s <span class="vocab" tabindex="0" data-fr="vision du monde">outlook</span> as part of the product, <span class="vocab" tabindex="0" data-fr="pas seulement">not just</span> its <span class="vocab" tabindex="0" data-fr="performance brute">raw performance</span>. <a class="source" href="https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+<h3>Mistral opens its most advanced AI to researchers with Mistral Discovery</h3>
+<p>On December 22, 2026, French startup Mistral <span class="vocab" tabindex="0" data-fr="a dévoilé">unveiled</span> Mistral Discovery, a research team that <span class="vocab" tabindex="0" data-fr="cherche à">aims to</span> put the tools behind tomorrow&#x27;s science <span class="vocab" tabindex="0" data-fr="à la portée de">within reach of</span> as many people as possible. It comes <span class="vocab" tabindex="0" data-fr="en pleine, dans un contexte de">amid</span> <span class="vocab" tabindex="0" data-fr="une polémique sur">a row over</span> the restrictions Anthropic has placed on its AI. It sets Mistral&#x27;s open-access <span class="vocab" tabindex="0" data-fr="position, posture">stance</span> against the <span class="vocab" tabindex="0" data-fr="plus strict">tighter</span> control some US labs are choosing. <a class="source" href="https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+<h3>Google admits AI search is cutting visits to websites</h3>
+<p>Google has <span class="vocab" tabindex="0" data-fr="reconnu (≠ remercié)">acknowledged</span> that its AI search features are reducing traffic to the <span class="vocab" tabindex="0" data-fr="éditeurs de contenus">publishers</span> and websites they <span class="vocab" tabindex="0" data-fr="puisent leurs informations dans">draw information from</span>. The admission appeared in a Google Cloud blog post published on December 15 that <span class="vocab" tabindex="0" data-fr="a été supprimé depuis">has since been deleted</span>, and it was <span class="vocab" tabindex="0" data-fr="repéré">spotted</span> by Search Engine Roundtable. It matters for any business that <span class="vocab" tabindex="0" data-fr="dépend de">relies on</span> search to get found. <a class="source" href="https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites" target="_blank" rel="noopener">Source: <em>The Verge</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">💼 Tech Sales &amp; GTM</div>
+  <h3>Conga <span class="vocab" tabindex="0" data-fr="est devenu inaccessible">went dark</span> for 13 days after a network intrusion</h3>
+<p>Many B2B companies run their quotes and contracts through Conga, which has more than 10,000 customers, including over half of the Fortune 100. It went dark for 13 days in Q4 after the company found an <span class="vocab" tabindex="0" data-fr="intrus">intruder</span> in its network on November 25, the day before Thanksgiving. It was one of 23 Salesforce <span class="vocab" tabindex="0" data-fr="intégrations, connexions entre logiciels">integrations</span> <span class="vocab" tabindex="0" data-fr="coupées">shut off</span> in six weeks, <span class="vocab" tabindex="0" data-fr="un rappel que">a reminder that</span> a <span class="vocab" tabindex="0" data-fr="ensemble des outils de vente">sales stack</span> is <span class="vocab" tabindex="0" data-fr="aussi sûr que (pas plus)">only as safe as</span> its weakest connected tool. <a class="source" href="https://www.saastr.com/conga-went-dark-for-13-days-in-q4-it-was-one-of-23-salesforce-integrations-shut-off-in-six-weeks/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>SaaStr <span class="vocab" tabindex="0" data-fr="a noté">graded</span> 1,436 B2B apps for the coming AI agent buyer</h3>
+<p>SaaStr says it now <span class="vocab" tabindex="0" data-fr="fonctionne avec">runs on</span> three humans and 21 agents, with revenue up about 60% this year, and its AI VP of Revenue handles sponsorships, <span class="vocab" tabindex="0" data-fr="renouvellements de contrats">renewals</span>, <span class="vocab" tabindex="0" data-fr="prospection sortante">outbound</span>, invoicing and <span class="vocab" tabindex="0" data-fr="recouvrement">collections</span>. That agent also buys software, so SaaStr asked what happens when the buyer is an AI agent and graded 1,436 B2B apps with five AI agents. Its verdict is that most are not <span class="vocab" tabindex="0" data-fr="conçu pour">built for</span> the buyer that is coming. For anyone going into tech sales, it hints that products may soon have to <span class="vocab" tabindex="0" data-fr="convaincre, séduire">win over</span> software buyers, not just people. <a class="source" href="https://www.saastr.com/we-graded-1436-b2b-apps-with-5-ai-agents-most-are-not-built-for-the-buyer-that-is-coming/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>AI agents now <span class="vocab" tabindex="0" data-fr="représentent">account for</span> about 80% of OpenRouter traffic</h3>
+<p>OpenRouter analysed 3.1 <span class="vocab" tabindex="0" data-fr="un million de milliards (10^15)">quadrillion</span> tokens over the past 12 months and now processes 251 trillion tokens a week. Agents account for <span class="vocab" tabindex="0" data-fr="environ">roughly</span> 80% of recent traffic, since machines can now run for hours or days <span class="vocab" tabindex="0" data-fr="de façon autonome">on their own</span>. Usage has <span class="vocab" tabindex="0" data-fr="dépassé">outgrown</span> every <span class="vocab" tabindex="0" data-fr="échelle habituelle">familiar scale</span>. For a seller, the <span class="vocab" tabindex="0" data-fr="enseignement à retenir">takeaway</span> is that the main users of AI products are increasingly software, not people. <a class="source" href="https://tomtunguz.com/state-of-ai-2026-office-hours-recap/" target="_blank" rel="noopener">Source: <em>Tomasz Tunguz</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🚀 Startups &amp; VC</div>
+  <h3>SAP in exclusive talks to buy French AI <span class="vocab" tabindex="0" data-fr="start-up en phase de forte croissance">scaleup</span> Pigment</h3>
+<p>Pigment, the French business <span class="vocab" tabindex="0" data-fr="prévision">forecasting</span> platform, says it has <span class="vocab" tabindex="0" data-fr="est entrée en négociations exclusives">entered exclusive discussions</span> with German software group SAP about an <span class="vocab" tabindex="0" data-fr="rachat">acquisition</span>. The talks follow its €233 million ($250 million) <span class="vocab" tabindex="0" data-fr="série E (levée tardive)">Series E</span> round, <span class="vocab" tabindex="0" data-fr="menée par">led by</span> the Scaleup Europe Fund. It shows that big software groups are ready to buy European AI scaleups. <a class="source" href="https://www.eu-startups.com/2026/12/sap-looks-to-acquire-french-ai-scaleup-pigment-following-its-e233-million-series-e/" target="_blank" rel="noopener">Source: <em>EU-Startups</em></a></p>
+<h3>Quantum Systems reaches an $11 billion <span class="vocab" tabindex="0" data-fr="valorisation">valuation</span> in Series D extension</h3>
+<p>German defence tech company Quantum Systems announced the <span class="vocab" tabindex="0" data-fr="premier closing (première clôture de levée)">first closing</span> of its Series D extension, at a valuation of €10.2 billion ($11 billion). The fresh capital is meant to <span class="vocab" tabindex="0" data-fr="accélérer">accelerate</span> growth in AI for <span class="vocab" tabindex="0" data-fr="sans équipage, autonome">unmanned</span> systems, and it becomes Germany&#x27;s fourth <span class="vocab" tabindex="0" data-fr="start-up valorisée à plus de 10 Md$">decacorn</span>. The round shows how much capital is <span class="vocab" tabindex="0" data-fr="affluent vers">flowing into</span> European defence tech. <a class="source" href="https://www.eu-startups.com/2026/12/quantum-systems-raises-additional-series-d-capital-with-e10-billion-valuation-to-become-germanys-fourth-decacorn/" target="_blank" rel="noopener">Source: <em>EU-Startups</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🏃 Running &amp; Trail Business</div>
+  <h3>Trail brands preview their 2027 shoe lineups at The Running Event</h3>
+<p>At The Running Event in early December, Trail Runner Magazine met every trail running brand for <span class="vocab" tabindex="0" data-fr="un premier aperçu">a first look</span> at what 2027 <span class="vocab" tabindex="0" data-fr="réserve">holds</span> for new trail shoes. The magazine has picked four models it is <span class="vocab" tabindex="0" data-fr="très enthousiaste (familier)">psyched</span> to test in January. Releases <span class="vocab" tabindex="0" data-fr="continuent d&#x27;arriver">keep coming</span> <span class="vocab" tabindex="0" data-fr="même si">even though</span> winter and the holidays <span class="vocab" tabindex="0" data-fr="ralentir certaines choses">slow some things down</span>. <a class="source" href="https://www.trailrunnermag.com/gear/shoes/trail-running-shoe-drops-in-january-2027/" target="_blank" rel="noopener">Source: <em>Trail Runner Magazine</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🌍 Geopolitics &amp; Economy</div>
+  <h3>US Congress tightens chip export controls to slow China in AI</h3>
+<p>On Monday the US Congress <span class="vocab" tabindex="0" data-fr="a adopté un projet de loi">passed a bill</span> to <span class="vocab" tabindex="0" data-fr="renforcer">strengthen</span> export <span class="vocab" tabindex="0" data-fr="restrictions (pas « restrictions » au sens de budget)">restrictions</span> on chips made by American companies, and on the <span class="vocab" tabindex="0" data-fr="équipements nécessaires">equipment needed</span> to make them. The aim is to slow China in the global <span class="vocab" tabindex="0" data-fr="course">race</span> for AI. Beijing <span class="vocab" tabindex="0" data-fr="menace de riposter">threatens to retaliate</span>. <a class="source" href="https://www.lemonde.fr/economie/article/2026/12/22/les-etats-unis-durcissent-le-controle-des-exportations-des-puces-electroniques-pour-freiner-la-chine-dans-la-course-a-l-intelligence-artificielle_6824549_3234.html" target="_blank" rel="noopener">Source: <em>Le Monde Économie</em></a></p>
+<h3>Trump says <span class="vocab" tabindex="0" data-fr="aucun projet immédiat">no immediate plan</span> on Iran after meeting Israel&#x27;s new PM</h3>
+<p>After meeting Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago on Tuesday, Donald Trump said he has no immediate plan <span class="vocab" tabindex="0" data-fr="concernant">regarding</span> Iran. It was Eisenkot&#x27;s first <span class="vocab" tabindex="0" data-fr="déplacement à l&#x27;étranger">trip abroad</span> since he <span class="vocab" tabindex="0" data-fr="est arrivé au pouvoir">came to power</span> on December 10, so the meeting <span class="vocab" tabindex="0" data-fr="donne le ton">sets the tone</span> for how the two allies <span class="vocab" tabindex="0" data-fr="gérer">handle</span> Iran. <a class="source" href="https://www.courrierinternational.com/article/etats-unis-apres-sa-rencontre-avec-gadi-eisenkot-donald-trump-declare-n-avoir-aucun-projet-immediat-concernant-l-iran_297531" target="_blank" rel="noopener">Source: <em>Courrier international</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🧠 Founders &amp; Strategy</div>
+  <h3>S&amp;P <span class="vocab" tabindex="0" data-fr="dégrade la note de">downgrades</span> Nvidia as a governance scandal hits its reputation</h3>
+<p>S&amp;P Global has <span class="vocab" tabindex="0" data-fr="abaissé">cut</span> Nvidia&#x27;s credit rating to AA-, a first for the chip giant. It says Nvidia&#x27;s reputation and business prospects have <span class="vocab" tabindex="0" data-fr="s&#x27;est érodée">eroded</span> significantly, <span class="vocab" tabindex="0" data-fr="invoquant">citing</span> <span class="vocab" tabindex="0" data-fr="présumé (≠ allégué)">alleged</span> governance <span class="vocab" tabindex="0" data-fr="défaillances">failings</span> revealed by a scandal involving sexual affairs, suspected espionage and <span class="vocab" tabindex="0" data-fr="contournement">circumvention</span> of the Chinese embargo. For founders, it shows how a leader&#x27;s conduct can end up affecting a company&#x27;s credit standing. <a class="source" href="https://www.challenges.fr/entreprise/tech-numerique/la-reputation-et-les-perspectives-dactivite-de-nvidia-se-sont-erodees-significativement-standard-poors-degrade-la-note-de-nvidia-sur-fond-du-scandale-sexuel-huang_647773" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+<h3>Alstom sells its Kassel <span class="vocab" tabindex="0" data-fr="usine (≠ plante)">plant</span> to Rheinmetall</h3>
+<p>Alstom <span class="vocab" tabindex="0" data-fr="a finalisé les négociations">concluded negotiations</span> on December 18 to sell its Kassel factory in Germany to Rheinmetall. Last year it sold another <span class="vocab" tabindex="0" data-fr="site industriel">site</span> to KNDS. Challenges says Kassel is, and will remain, Europe&#x27;s largest <span class="vocab" tabindex="0" data-fr="char d&#x27;assaut">tank</span> factory, and that the defence sector benefits from skills <span class="vocab" tabindex="0" data-fr="accumulées sur des décennies">built up over decades</span> in rail. Industrial <span class="vocab" tabindex="0" data-fr="savoir-faire">know-how</span> is moving to <span class="vocab" tabindex="0" data-fr="là où est la demande">where demand is</span>. <a class="source" href="https://www.challenges.fr/entreprise/transports/kassel-est-et-restera-la-plus-grande-usine-de-chars-dassaut-deurope-pourquoi-alstom-cede-ce-site-au-geant-allemand-de-la-defense-rheinmetall_647755" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📣 Marketing &amp; Brands</div>
+  <h3>Buffer study: external links cut the <span class="vocab" tabindex="0" data-fr="portée (d&#x27;une publication)">reach</span> of LinkedIn posts</h3>
+<p>A study by Buffer <span class="vocab" tabindex="0" data-fr="montre que">finds that</span> LinkedIn posts containing external links get less visibility than those without. It is a signal to <span class="vocab" tabindex="0" data-fr="repenser">rethink</span> the habit of <span class="vocab" tabindex="0" data-fr="mettre des liens vers l&#x27;extérieur">linking out</span> in posts. For a seller building a <span class="vocab" tabindex="0" data-fr="marque personnelle">personal brand</span> on LinkedIn, it means keeping the <span class="vocab" tabindex="0" data-fr="fond, contenu">substance</span> inside the post <span class="vocab" tabindex="0" data-fr="plutôt que">rather than</span> sending readers away. <a class="source" href="https://siecledigital.fr/2026/12/22/cest-prouve-les-liens-externes-reduisent-la-visibilite-de-vos-publications-sur-linkedin/" target="_blank" rel="noopener">Source: <em>Siècle Digital</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🔍 Signal of the Day</div>
+  <p><strong>Washington is using chips as <span class="vocab" tabindex="0" data-fr="un levier sur">a lever on</span> China and on its own allies, and Europe has few ways to answer.</strong></p>
+  <p>The US Congress passed a bill on Monday to <span class="vocab" tabindex="0" data-fr="durcir">tighten</span> export restrictions on chips from American companies and on the equipment used to make them, <span class="vocab" tabindex="0" data-fr="dans l&#x27;espoir de">in the hope of</span> slowing China in the global AI race. Beijing threatens <span class="vocab" tabindex="0" data-fr="représailles">retaliation</span>. <span class="vocab" tabindex="0" data-fr="ce qui est nouveau, c&#x27;est">What is new is</span> that the text also imposes similar restrictions on America&#x27;s allies, and Europe has <span class="vocab" tabindex="0" data-fr="a dénoncé (≠ dénoncé à la police)">denounced</span> a massive attack on its <span class="vocab" tabindex="0" data-fr="souveraineté">sovereignty</span>.</p><p>This points to a deeper pattern: AI chips are <span class="vocab" tabindex="0" data-fr="n&#x27;est plus seulement">no longer just</span> a commercial product but an instrument of power, and the US is ready to apply that instrument to friends as well as rivals. The dispute <span class="vocab" tabindex="0" data-fr="oppose">pits</span> the logic of security against the logic of open markets, and Europe is <span class="vocab" tabindex="0" data-fr="pris entre">caught between</span> an American ally and a Chinese market that is threatening to <span class="vocab" tabindex="0" data-fr="riposter">hit back</span>.</p><p>For you, the risk is that supply chains and AI budgets get disrupted by <span class="vocab" tabindex="0" data-fr="une querelle">a quarrel</span> between governments, and that deals involving chips or computing capacity <span class="vocab" tabindex="0" data-fr="ralentir">slow down</span>. The opportunity is that buyers who want secure, locally controlled technology may look to European suppliers, which could <span class="vocab" tabindex="0" data-fr="ouvrir des portes">open doors</span> for a salesperson who understands this context.</p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📚 Deep Dives</div>
+  <ul class="dives"><li><p><strong>My honest Opus 5.6 and Sonnet 5.6 review</strong> — A review of what each new model <span class="vocab" tabindex="0" data-fr="excelle dans">is great at</span>, where both have <span class="vocab" tabindex="0" data-fr="mauvais goût">bad taste</span>, and the prompts that kept Opus working <span class="vocab" tabindex="0" data-fr="toute la nuit">all night</span>. <a href="https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas" target="_blank" rel="noopener">Lenny&#x27;s Newsletter</a></p></li><li><p><strong>Jason&#x27;s takes on this week&#x27;s 20VC</strong> — The <span class="vocab" tabindex="0" data-fr="analyses plus poussées">deeper cuts</span> from the podcast, including why <span class="vocab" tabindex="0" data-fr="rattraper son retard">catching up</span> by Q3 is too late and why agents already <span class="vocab" tabindex="0" data-fr="ont choisi leurs outils">picked their tools</span>. <a href="https://www.saastr.com/jasons-takes-on-this-weeks-20vc-catching-up-by-q3-is-too-late-agents-already-picked-their-tools-and-what-0-growth-does-to-a-team/" target="_blank" rel="noopener">SaaStr</a></p></li></ul>
+  <p class="footer-note">Sources: Numerama, The Verge, SaaStr, Tomasz Tunguz, EU-Startups, Trail Runner Magazine, Le Monde Économie, Courrier international, Challenges, Siècle Digital, Lenny&#x27;s Newsletter — Wednesday, December 23, 2026</p>
+</div></section>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+const track = document.getElementById('track');
+const slides = Array.from(track.querySelectorAll('.slide'));
+const titles = ["⚡ TL;DR", "🤖 AI & Tech", "💼 Tech Sales & GTM", "🚀 Startups & VC", "🏃 Running & Trail Business", "🌍 Geopolitics & Economy", "🧠 Founders & Strategy", "📣 Marketing & Brands", "🔍 Signal of the Day", "📚 Deep Dives"];
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const dotsEl = document.getElementById('dots'), progEl = document.getElementById('prog'), titleEl = document.getElementById('bar-title');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', titles[i] || ('Slide ' + (i + 1)));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  titleEl.textContent = titles[cur] || 'Daily Briefing';
+  slides[cur].scrollTop = 0;
+  hideTip();
+}
+
+// Vocabulaire : la traduction s'affiche au survol (souris) ou au toucher (téléphone)
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.innerHTML = '<b>FR</b>';
+  tip.appendChild(document.createTextNode(el.dataset.fr));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let top = r.top - h - 8;
+  if (top < 52) top = r.bottom + 8;
+  tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = top + 'px';
+  el.classList.add('on');
+  tipFor = el;
+}
+function hideTip() {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.style.display = 'none';
+  tipFor = null;
+}
+document.querySelectorAll('.vocab').forEach(el => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+});
+document.addEventListener('click', hideTip);
+slides.forEach(s => s.addEventListener('scroll', hideTip, {passive: true}));
+window.addEventListener('resize', hideTip);
+prevBtn.onclick = () => goTo(cur - 1);
+nextBtn.onclick = () => goTo(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(cur + 1);
+  if (e.key === 'ArrowLeft') goTo(cur - 1);
+});
+
+let tx = 0, ty = 0;
+track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+}, {passive: true});
+
+goTo(0);
+</script>
+</body>
+</html>
