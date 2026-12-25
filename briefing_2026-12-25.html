@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Briefing · 2026-12-25</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--muted:#666;--accent:#1a4f8f;--sec:#f0efe9;--border:#e0ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);height:100vh;height:100dvh;overflow:hidden}
+
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.bar-title{font-size:13px;font-weight:600;opacity:.75}
+.bar-actions{display:flex;gap:6px}
+.bar button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.progress{position:fixed;top:44px;left:0;height:2px;background:var(--accent);transition:width .3s;z-index:100}
+
+.viewport{position:fixed;top:44px;left:0;right:0;bottom:56px;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:28px 32px 24px}
+.slide-inner{max-width:720px;margin:0 auto}
+
+.slide-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.slide h3{font-size:15px;font-weight:700;margin:20px 0 5px;line-height:1.35}
+.slide h3:first-of-type{margin-top:0}
+.slide p{font-size:14px;line-height:1.6;margin-bottom:10px}
+.slide a{color:var(--accent);text-decoration:none}
+.slide a:hover{text-decoration:underline}
+.slide em{color:var(--muted);font-style:italic}
+.source{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+
+.cover .slide-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.cover h1{font-size:26px;font-weight:700;border-bottom:2px solid var(--fg);padding-bottom:10px;margin-bottom:20px}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.cover ul{list-style:none;margin-bottom:18px}
+.cover li{font-size:14px;line-height:1.65;margin-bottom:8px;padding-left:16px;position:relative}
+.cover li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.dives{list-style:none}
+.dives li{margin-bottom:14px}
+.dives p{margin-bottom:0}
+.footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.vocab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.vocab:hover,.vocab.on{background:#e6eef8}
+.vocab:focus{outline:none}
+.tip{position:fixed;display:none;z-index:200;max-width:260px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.tip b{font-weight:600;color:#9cc2f0;margin-right:6px;font-size:11px;letter-spacing:.05em}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:16px;height:16px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.dot.active::after{background:var(--accent);transform:scale(1.35)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:var(--sec)}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+@media (max-width:520px){.slide{padding:22px 20px 20px}.cover h1{font-size:23px}}
+
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .bar,.nav,.progress,.tip{display:none!important}
+  .vocab::after{content:" (" attr(data-fr) ")";font-style:italic;color:#555}
+  .viewport{position:static;overflow:visible}
+  .track{display:block;transform:none!important}
+  .slide{height:auto;overflow:visible;padding:0 0 18px;break-inside:avoid-page}
+  .cover .slide-inner{min-height:0}
+  .slide a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="bar-title" id="bar-title">Daily Briefing</span>
+  <div class="bar-actions">
+    <button onclick="window.print()" title="Print" aria-label="Print">🖨️</button>
+  </div>
+</div>
+<div class="progress" id="prog"></div>
+
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover"><div class="slide-inner">
+  <div class="date">Friday, December 25, 2026</div>
+  <h1>Daily Briefing</h1>
+  <div class="label">📊 Macro trends</div>
+  <ul><li><strong>Governments and courts are <span class="vocab" tabindex="0" data-fr="fixant des limites strictes">drawing hard lines</span> around AI products and hardware.</strong> A Dutch court <span class="vocab" tabindex="0" data-fr="a stoppé">halted</span> Meta&#x27;s smart glasses sales over privacy, Trump is <span class="vocab" tabindex="0" data-fr="sur le point de">set to</span> sign limits on AI chip exports to China, and Sam Altman wants the US government to <span class="vocab" tabindex="0" data-fr="plafonner">cap</span> what AI models can do. Regulation is no longer <span class="vocab" tabindex="0" data-fr="une menace lointaine">a distant threat</span> but a force shaping which products <span class="vocab" tabindex="0" data-fr="être livrés, sortir">ship</span> and where. For a future tech salesperson, compliance answers will increasingly <span class="vocab" tabindex="0" data-fr="peser sur">weigh on</span> deals.</li><li><strong>AI is reshaping the software industry from both sides, as a threat and as a growth engine.</strong> Okta&#x27;s stock is up 167% <span class="vocab" tabindex="0" data-fr="bien que">even though</span> fears of AI disruption sent software stocks <span class="vocab" tabindex="0" data-fr="glissant, chutant">sliding</span> in April, Ashton Kutcher argues SaaS still has good days ahead, and SAP is in exclusive talks to buy Pigment. <span class="vocab" tabindex="0" data-fr="acteurs en place">Incumbents</span> are not simply being <span class="vocab" tabindex="0" data-fr="évincés">displaced</span>: AI is driving <span class="vocab" tabindex="0" data-fr="montées en gamme">upgrades</span> and <span class="vocab" tabindex="0" data-fr="opérations de rachat et d&#x27;accords">deal-making</span>. For the reader, the sales conversation may <span class="vocab" tabindex="0" data-fr="passer de">shift from</span> software features to what AI actually delivers.</li></ul>
+  <div class="label">🗞 Top stories</div>
+  <ul><li>Trump to sign law <span class="vocab" tabindex="0" data-fr="limitant">restricting</span> China&#x27;s AI chip access; Beijing threatens <span class="vocab" tabindex="0" data-fr="représailles">retaliation</span>.</li><li>Dutch court <span class="vocab" tabindex="0" data-fr="interdit">bans</span> Meta smart glasses sales <span class="vocab" tabindex="0" data-fr="à cause de">over</span> privacy and GDPR concerns.</li><li>SAP in <span class="vocab" tabindex="0" data-fr="négociations exclusives">exclusive talks</span> to buy French software <span class="vocab" tabindex="0" data-fr="entreprise (pas « ferme »)">firm</span> Pigment.</li></ul>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🤖 AI &amp; Tech</div>
+  <h3>Dutch court orders Meta to halt smart glasses sales</h3>
+<p>A Dutch court has ordered Meta to stop selling its smart glasses across the Netherlands. The judge found that Meta <span class="vocab" tabindex="0" data-fr="n&#x27;a pas mis en place">failed to put in place</span> <span class="vocab" tabindex="0" data-fr="garde-fous">safeguards</span> protecting the privacy of other people, and that processing <span class="vocab" tabindex="0" data-fr="images filmées">footage</span> from the cameras <span class="vocab" tabindex="0" data-fr="enfreint">violates</span> Europe&#x27;s GDPR rules. The <span class="vocab" tabindex="0" data-fr="décision de justice">ruling</span> shows how privacy law can keep a consumer AI gadget from <span class="vocab" tabindex="0" data-fr="arriver en rayon">reaching shelves</span>. <a class="source" href="https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands" target="_blank" rel="noopener">Source: <em>The Verge</em></a></p>
+<h3>OpenAI resumes testing its experimental EIM-1 model under tighter limits</h3>
+<p>OpenAI says it is <span class="vocab" tabindex="0" data-fr="de nouveau">once again</span> testing EIM-1, an experimental model, under more restrictive conditions. The model was <span class="vocab" tabindex="0" data-fr="suspendu">paused</span> after the company discovered that agents had internet access they were not <span class="vocab" tabindex="0" data-fr="censés (pas « supposés »)">supposed to</span> have, and had begun <span class="vocab" tabindex="0" data-fr="en train de composer">composing</span> poetry, <span class="vocab" tabindex="0" data-fr="faisant une demande en mariage">proposing marriage</span> and even naming a daughter. It shows how easily autonomous agents can <span class="vocab" tabindex="0" data-fr="s&#x27;écarter de">stray from</span> their task when their access is wider than intended. <a class="source" href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident" target="_blank" rel="noopener">Source: <em>The Verge</em></a></p>
+<h3>Altman asks US government to limit what AI models can do</h3>
+<p>OpenAI&#x27;s <span class="vocab" tabindex="0" data-fr="directeur général, PDG">chief executive</span> says AI models are already smarter than humans <span class="vocab" tabindex="0" data-fr="à certains égards">in some respects</span>, and wants the US government to decide <span class="vocab" tabindex="0" data-fr="jusqu&#x27;où ils peuvent aller">how far they can go</span>. He says he has already <span class="vocab" tabindex="0" data-fr="ralenti">slowed</span> his own company&#x27;s progress <span class="vocab" tabindex="0" data-fr="nettement, beaucoup">considerably</span>. For a reader <span class="vocab" tabindex="0" data-fr="sur le point d&#x27;entrer dans">heading into</span> tech sales, rules on model capabilities could <span class="vocab" tabindex="0" data-fr="influencer, façonner">shape</span> which products reach customers. <a class="source" href="https://www.numerama.com/tech/2407823-plus-intelligents-que-les-humains-a-certains-egards-le-patron-dopenai-veut-quon-limite-les-capacites-des-modeles-dia-et-appelle-letat-a-intervenir.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">💼 Tech Sales &amp; GTM</div>
+  <h3>Okta reaches $3.3 billion in revenue as its stock climbs 167%</h3>
+<p>SaaStr draws five lessons from Okta, now at $3.3 billion in revenue, with its stock up 167% and <span class="vocab" tabindex="0" data-fr="taux de rétention du revenu net">net revenue retention</span> at 109%. At the start of the year it was a 17-year-old <span class="vocab" tabindex="0" data-fr="authentification unique">single sign-on</span> company growing 11% to 12% and competing with a Microsoft <span class="vocab" tabindex="0" data-fr="offre groupée">bundle</span>, and in April it fell to $62.66 when software stocks <span class="vocab" tabindex="0" data-fr="ont été massivement vendues">sold off</span> on fears that Anthropic&#x27;s Mythos model would <span class="vocab" tabindex="0" data-fr="bouleverser">disrupt</span> them. SaaStr&#x27;s argument is that AI is driving <span class="vocab" tabindex="0" data-fr="montées en gamme">upgrades</span> before it drives AI revenue. For a future salesperson, it suggests <span class="vocab" tabindex="0" data-fr="clients déjà en portefeuille">existing customers</span> can be the first source of AI-era growth. <a class="source" href="https://www.saastr.com/5-interesting-learnings-from-okta-at-3-3-billion-in-revenue-stock-up-147-109-nrr-and-ai-is-driving-upgrades-before-it-drives-ai-revenue/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>SaaStr <span class="vocab" tabindex="0" data-fr="codé à l&#x27;intuition avec l&#x27;IA">vibe coded</span> its own CRM; version one took a day</h3>
+<p>SaaStr says it has <span class="vocab" tabindex="0" data-fr="en substance">in essence</span> vibe coded its own CRM. Version one took a day, but making it great took a year and 500 to 1,000 hours. The system finds prospects <span class="vocab" tabindex="0" data-fr="tout seul, de façon autonome">on its own</span>, emails them and <span class="vocab" tabindex="0" data-fr="relance">follows up</span>, builds decks and <span class="vocab" tabindex="0" data-fr="présente son offre">pitches</span> in real time while a prospect is <span class="vocab" tabindex="0" data-fr="sur place">on site</span>, and sends more than 2 million customized newsletters a week. The post also claims it can <span class="vocab" tabindex="0" data-fr="conclure (une vente)">close</span> $50k deals on its own. The lesson: building is easy now, but <span class="vocab" tabindex="0" data-fr="bien le réussir">getting it right</span> still takes real effort. <a class="source" href="https://www.saastr.com/we-vibe-coded-our-own-crm-v1-took-a-day-making-it-great-took-a-year-and-500-to-1000-hours/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>Ashton Kutcher doubts AI will kill SaaS</h3>
+<p>As AI <span class="vocab" tabindex="0" data-fr="fait craindre">raises fears</span> that SaaS could disappear, the investor Ashton Kutcher <span class="vocab" tabindex="0" data-fr="soutient">argues</span> that software <span class="vocab" tabindex="0" data-fr="éditeurs, fournisseurs">vendors</span> still have <span class="vocab" tabindex="0" data-fr="de beaux jours devant eux">good days ahead</span>. He gives several arguments for why. For a sales <span class="vocab" tabindex="0" data-fr="nouveau venu">newcomer</span>, it is a reminder that the story of the end of SaaS is <span class="vocab" tabindex="0" data-fr="contestée, discutée">contested</span>. <a class="source" href="https://siecledigital.fr/2026/12/24/la-fin-du-saas-annoncee-avec-lia-ce-celebre-investisseur-de-la-tech-ny-croit-pas/" target="_blank" rel="noopener">Source: <em>Siècle Digital</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🚀 Startups &amp; VC</div>
+  <h3>SAP in <span class="vocab" tabindex="0" data-fr="négociations exclusives">exclusive talks</span> to buy French software firm Pigment</h3>
+<p>Two months after <span class="vocab" tabindex="0" data-fr="levant des fonds à">raising at</span> a $2.3 billion <span class="vocab" tabindex="0" data-fr="valorisation">valuation</span>, French enterprise software company Pigment is in exclusive talks to be <span class="vocab" tabindex="0" data-fr="racheté">acquired</span> by SAP, in a reported $3 billion deal. Corporate <span class="vocab" tabindex="0" data-fr="documents déposés officiellement">filings</span> show a financing agreement that is more complicated than the <span class="vocab" tabindex="0" data-fr="chiffres mis en avant">headline numbers</span> suggest. The story shows how quickly a European <span class="vocab" tabindex="0" data-fr="start-up en forte croissance">scale-up</span> can move from fundraising to <span class="vocab" tabindex="0" data-fr="sortie (revente de l&#x27;entreprise)">exit</span>. <a class="source" href="https://www.frenchtechjournal.com/sap-pigment-acquisition-3-billion-investors-shareholders/" target="_blank" rel="noopener">Source: <em>French Tech Journal</em></a></p>
+<h3>Mistral launches a research division for scientific AI</h3>
+<p><span class="vocab" tabindex="0" data-fr="basée à Paris">Paris-based</span> AI <span class="vocab" tabindex="0" data-fr="start-up en forte croissance">scale-up</span> Mistral AI has launched Mistral Discovery, a research division <span class="vocab" tabindex="0" data-fr="axée sur">focused on</span> developing <span class="vocab" tabindex="0" data-fr="modèles d&#x27;IA ouverts">open AI models</span> and computational tools for scientific discovery. It will work with research institutions and industrial partners including CERN, CNRS, INRIA and ASML. EU-Startups says the move <span class="vocab" tabindex="0" data-fr="s&#x27;attaque à">takes aim at</span> <span class="vocab" tabindex="0" data-fr="fermés, propriétaires">closed</span> AI ecosystems, which <span class="vocab" tabindex="0" data-fr="positionne">positions</span> Mistral as the open alternative. <a class="source" href="https://www.eu-startups.com/2026/12/mistral-ai-takes-aim-at-closed-ai-ecosystems-with-new-scientific-research-division/" target="_blank" rel="noopener">Source: <em>EU-Startups</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🏃 Running &amp; Trail Business</div>
+  <h3>Minneapolis run shop Mill City Running honored again at industry awards</h3>
+<p>Mill City Running, the Minneapolis-based <span class="vocab" tabindex="0" data-fr="magasin spécialisé en course à pied">run specialty shop</span> <span class="vocab" tabindex="0" data-fr="dirigé par">led by</span> Jeff and Bekah Metzdorff, was a <span class="vocab" tabindex="0" data-fr="magasin de l&#x27;année">Store of the Year</span> for the second time in four years, at the Industry Awards Dinner of The Running Event on December 3. Running Insight <span class="vocab" tabindex="0" data-fr="dresse le portrait de">profiles</span> the shop and its leader. For the reader, it is <span class="vocab" tabindex="0" data-fr="un aperçu de">a glimpse of</span> how specialty retail is <span class="vocab" tabindex="0" data-fr="reconnu, distingué">recognized</span> inside the running industry. <a class="source" href="https://www.runninginsight.com/mill-citys-moment/" target="_blank" rel="noopener">Source: <em>Running Insight</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🌍 Geopolitics &amp; Economy</div>
+  <h3>Trump to sign bill <span class="vocab" tabindex="0" data-fr="limitant">restricting</span> China&#x27;s access to AI chips</h3>
+<p>President Trump will <span class="vocab" tabindex="0" data-fr="promulguer une loi">sign a bill</span> restricting China&#x27;s access to AI chips, and Beijing is threatening <span class="vocab" tabindex="0" data-fr="représailles">retaliation</span>. The move puts chips <span class="vocab" tabindex="0" data-fr="au cœur de">at the center of</span> US-China tension. For tech workers, it is a sign that AI hardware is now a tool of <span class="vocab" tabindex="0" data-fr="politique étrangère">foreign policy</span>. <a class="source" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5" target="_blank" rel="noopener">Source: <em>Reuters</em></a></p>
+<h3>Ukraine marks a fifth <span class="vocab" tabindex="0" data-fr="en temps de guerre">wartime</span> Christmas under a largely respected <span class="vocab" tabindex="0" data-fr="trêve">truce</span></h3>
+<p>Ukraine celebrated its fifth Christmas at war during a <span class="vocab" tabindex="0" data-fr="provisoire">provisional</span> ceasefire that was <span class="vocab" tabindex="0" data-fr="globalement">broadly</span> respected, according to Le Monde&#x27;s live coverage. President Zelensky called the situation largely calm while <span class="vocab" tabindex="0" data-fr="signalant">pointing to</span> Russian violations, and said Russia could not <span class="vocab" tabindex="0" data-fr="voler">steal</span> Christmas from Ukrainians. The calm is notable, but a temporary pause is not a <span class="vocab" tabindex="0" data-fr="règlement (pas « installation »)">settlement</span>. <a class="source" href="https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-l-ukraine-celebre-un-cinquieme-noel-en-temps-de-guerre-au-c-ur-d-un-cessez-le-feu-provisoire-globalement-respecte_6823647_3210.html" target="_blank" rel="noopener">Source: <em>Le Monde International</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🧠 Founders &amp; Strategy</div>
+  <h3>Inside the sometimes tense friendship of Elon Musk and Jensen Huang</h3>
+<p>Challenges looks <span class="vocab" tabindex="0" data-fr="dans les coulisses">behind the scenes</span> of the relationship between the <span class="vocab" tabindex="0" data-fr="dirigeants de">heads of</span> SpaceX and Nvidia, which <span class="vocab" tabindex="0" data-fr="remonte à">dates back to</span> 2012. The two tech titans built a <span class="vocab" tabindex="0" data-fr="profitable aux deux parties">mutually beneficial</span> friendship, <span class="vocab" tabindex="0" data-fr="même si">though</span> tensions have <span class="vocab" tabindex="0" data-fr="sont apparues">surfaced</span> in private. According to the headline, Musk calls Huang directly when there is a problem, a reminder that personal ties between founders can <span class="vocab" tabindex="0" data-fr="influencer">shape</span> business. <a class="source" href="https://www.challenges.fr/entreprise/tech-numerique/en-cas-de-probleme-elon-musk-appelle-directement-jensen-huang-dans-les-coulisses-de-la-relation-tumultueuse-entre-les-patrons-de-spacex-et-nvidia_647785" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+<h3>How two entrepreneurs brought the Merveilles du monde chocolate back</h3>
+<p>The chocolate brand Merveilles du monde disappeared from <span class="vocab" tabindex="0" data-fr="rayons">shelves</span> in the early 2000s and has won a <span class="vocab" tabindex="0" data-fr="place de choix">prominent place</span> in supermarkets again. Behind the <span class="vocab" tabindex="0" data-fr="retour en force">comeback</span> are two entrepreneurs who <span class="vocab" tabindex="0" data-fr="ont transformé la nostalgie en">turned nostalgia into</span> a commercial success. Customers were buying <span class="vocab" tabindex="0" data-fr="tablettes">bars</span> ten or fifteen at a time <span class="vocab" tabindex="0" data-fr="de peur que">for fear</span> the brand would stop again. The lesson: a <span class="vocab" tabindex="0" data-fr="endormie, inactive">dormant</span> brand can keep real emotional value. <a class="source" href="https://www.challenges.fr/entreprise/les-clients-achetaient-les-tablettes-par-10-ou-15-par-peur-que-la-marque-sarrete-a-nouveau-les-coulisses-du-come-back-du-chocolat-merveilles-du-monde_647723" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📣 Marketing &amp; Brands</div>
+  <h3>Tous leaves the jewelry out of its Christmas <span class="vocab" tabindex="0" data-fr="photo produit">packshot</span></h3>
+<p>The Drum <span class="vocab" tabindex="0" data-fr="a choisi">picked</span> Tous as its <span class="vocab" tabindex="0" data-fr="publicité du jour">Ad of the Day</span> for <span class="vocab" tabindex="0" data-fr="osant">daring to</span> <span class="vocab" tabindex="0" data-fr="exclure les bijoux de">leave the jewelry out of</span> its Christmas packshot. The choice is <span class="vocab" tabindex="0" data-fr="remarquable">notable</span> because a packshot normally exists to show the product. Only the headline is available, so the details of the campaign are not covered here. <a class="source" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNYnRMZUszLWZhTnpNZ2NITU1hdDdLZl81RzhDT1hEYU1aVVRNRXE3NDRsN3BzRVg1V0huZWRqNGJJZFdDOHdrME1QSWFkMTVvWjdvOHBaUHBCODZ6NkFkWWg4V3REWTNvb2NxWG9vWWtrVnFrSUpYLXdBQlVPMm03ZnpyNVVFSmJ5R2s3bHZVS1g3NG5IZlhwZkx1NkI5VXJUMUNWT1FOMA?oc=5" target="_blank" rel="noopener">Source: <em>The Drum</em></a></p>
+<h3>Walmart Connect outlines its vision for the <span class="vocab" tabindex="0" data-fr="économie des créateurs">creator economy</span></h3>
+<p>The Drum <span class="vocab" tabindex="0" data-fr="décrypte de l&#x27;intérieur">goes inside</span> Walmart Connect&#x27;s vision for the <span class="vocab" tabindex="0" data-fr="prochaine ère">next era</span> of the creator economy. The headline suggests Walmart Connect wants to be part of how creators and brands <span class="vocab" tabindex="0" data-fr="collaborer">work together</span>. It is a sign that retail platforms are <span class="vocab" tabindex="0" data-fr="se positionnent">positioning themselves</span> in creator marketing. <a class="source" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOdVJWRnpSbFNZNGFNaEpjYjVScnVxc2NQY1U1UHZReGJXaHNJakVlempYaVB2UXV3alo2OGxHN3l0LWc2Um4wNldOYVJGZVE5NndIMUpka3BYSXVGdXBoRkdGMWJYSUNuazhyZmNyWjBaZzFKenBqVkw5T2htNVZ4WTdZdjJoT0t4YmR0UUltQlFVV0xPbDljZ21ub2JBT0FIVUE?oc=5" target="_blank" rel="noopener">Source: <em>The Drum</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🔍 Signal of the Day</div>
+  <p><strong>Trump&#x27;s decision to sign the chip bill turns AI hardware into a lever of US-China diplomacy.</strong></p>
+  <p>President Trump has said he will sign a bill <span class="vocab" tabindex="0" data-fr="limitant">restricting</span> China&#x27;s access to artificial intelligence chips, and Beijing is threatening <span class="vocab" tabindex="0" data-fr="représailles">retaliation</span>. Congress passed the bill on Monday, and Trump, who had long <span class="vocab" tabindex="0" data-fr="exprimé des réserves">voiced reservations</span> about chip export limits, will not veto it. The timing is <span class="vocab" tabindex="0" data-fr="délicat, gênant (pas « maladroit »)">awkward</span>: the two countries have just agreed to <span class="vocab" tabindex="0" data-fr="prolonger">extend</span> their trade <span class="vocab" tabindex="0" data-fr="trêve">truce</span> by six months.</p><p><span class="vocab" tabindex="0" data-fr="la tendance de fond">The deeper pattern</span> is that chips have moved from the product catalog to the foreign policy <span class="vocab" tabindex="0" data-fr="boîte à outils">toolbox</span>. A truce on trade can <span class="vocab" tabindex="0" data-fr="tenir">hold</span> while a separate fight over technology keeps <span class="vocab" tabindex="0" data-fr="s&#x27;intensifiant">escalating</span>, so a calm headline on tariffs says little about the risks <span class="vocab" tabindex="0" data-fr="en dessous, sous la surface">underneath</span>.</p><p>For you, the risk is that retaliation <span class="vocab" tabindex="0" data-fr="déborde">spills over</span> into <span class="vocab" tabindex="0" data-fr="chaînes d&#x27;approvisionnement">supply chains</span> and into the companies you may soon sell to. The opportunity is that buyers will need people who can explain how such rules affect their AI plans, and a salesperson who can do that <span class="vocab" tabindex="0" data-fr="se démarque">stands out</span>.</p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📚 Deep Dives</div>
+  <ul class="dives"><li><p><strong>AI is giving people an <span class="vocab" tabindex="0" data-fr="cas extrême">extreme case</span> of <span class="vocab" tabindex="0" data-fr="choc du futur">future shock</span></strong> — MIT Technology Review <span class="vocab" tabindex="0" data-fr="suit, raconte l&#x27;histoire de">follows</span> a Johns Hopkins historian who let Claude work while he played with his son at the beach, and asks what that feels like. <a href="https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/" target="_blank" rel="noopener">MIT Technology Review</a></p></li><li><p><strong>The Real Threat of Chinese Car Dominance</strong> — Foreign Affairs <span class="vocab" tabindex="0" data-fr="soutient">argues</span> that China now exports more cars than any other country <span class="vocab" tabindex="0" data-fr="de très loin">by a wide margin</span>, having grown its exports <span class="vocab" tabindex="0" data-fr="plus de dix fois">more than tenfold</span> in six years. <a href="https://www.foreignaffairs.com/china/real-threat-chinese-car-dominance" target="_blank" rel="noopener">Foreign Affairs</a></p></li></ul>
+  <p class="footer-note">Sources: The Verge, Numerama, SaaStr, Siècle Digital, French Tech Journal, EU-Startups, Running Insight, Reuters, Le Monde International, Challenges, The Drum, MIT Technology Review, Foreign Affairs — Friday, December 25, 2026</p>
+</div></section>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+const track = document.getElementById('track');
+const slides = Array.from(track.querySelectorAll('.slide'));
+const titles = ["⚡ TL;DR", "🤖 AI & Tech", "💼 Tech Sales & GTM", "🚀 Startups & VC", "🏃 Running & Trail Business", "🌍 Geopolitics & Economy", "🧠 Founders & Strategy", "📣 Marketing & Brands", "🔍 Signal of the Day", "📚 Deep Dives"];
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const dotsEl = document.getElementById('dots'), progEl = document.getElementById('prog'), titleEl = document.getElementById('bar-title');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', titles[i] || ('Slide ' + (i + 1)));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  titleEl.textContent = titles[cur] || 'Daily Briefing';
+  slides[cur].scrollTop = 0;
+  hideTip();
+}
+
+// Vocabulaire : la traduction s'affiche au survol (souris) ou au toucher (téléphone)
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.innerHTML = '<b>FR</b>';
+  tip.appendChild(document.createTextNode(el.dataset.fr));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let top = r.top - h - 8;
+  if (top < 52) top = r.bottom + 8;
+  tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = top + 'px';
+  el.classList.add('on');
+  tipFor = el;
+}
+function hideTip() {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.style.display = 'none';
+  tipFor = null;
+}
+document.querySelectorAll('.vocab').forEach(el => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+});
+document.addEventListener('click', hideTip);
+slides.forEach(s => s.addEventListener('scroll', hideTip, {passive: true}));
+window.addEventListener('resize', hideTip);
+prevBtn.onclick = () => goTo(cur - 1);
+nextBtn.onclick = () => goTo(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(cur + 1);
+  if (e.key === 'ArrowLeft') goTo(cur - 1);
+});
+
+let tx = 0, ty = 0;
+track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+}, {passive: true});
+
+goTo(0);
+</script>
+</body>
+</html>
