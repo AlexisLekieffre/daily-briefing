@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Briefing · 2026-12-27</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--muted:#666;--accent:#1a4f8f;--sec:#f0efe9;--border:#e0ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);height:100vh;height:100dvh;overflow:hidden}
+
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.bar-title{font-size:13px;font-weight:600;opacity:.75}
+.bar-actions{display:flex;gap:6px}
+.bar button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.progress{position:fixed;top:44px;left:0;height:2px;background:var(--accent);transition:width .3s;z-index:100}
+
+.viewport{position:fixed;top:44px;left:0;right:0;bottom:56px;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:28px 32px 24px}
+.slide-inner{max-width:720px;margin:0 auto}
+
+.slide-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.slide h3{font-size:15px;font-weight:700;margin:20px 0 5px;line-height:1.35}
+.slide h3:first-of-type{margin-top:0}
+.slide p{font-size:14px;line-height:1.6;margin-bottom:10px}
+.slide a{color:var(--accent);text-decoration:none}
+.slide a:hover{text-decoration:underline}
+.slide em{color:var(--muted);font-style:italic}
+.source{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+
+.cover .slide-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.cover h1{font-size:26px;font-weight:700;border-bottom:2px solid var(--fg);padding-bottom:10px;margin-bottom:20px}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.cover ul{list-style:none;margin-bottom:18px}
+.cover li{font-size:14px;line-height:1.65;margin-bottom:8px;padding-left:16px;position:relative}
+.cover li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.dives{list-style:none}
+.dives li{margin-bottom:14px}
+.dives p{margin-bottom:0}
+.footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.vocab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.vocab:hover,.vocab.on{background:#e6eef8}
+.vocab:focus{outline:none}
+.tip{position:fixed;display:none;z-index:200;max-width:260px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.tip b{font-weight:600;color:#9cc2f0;margin-right:6px;font-size:11px;letter-spacing:.05em}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:16px;height:16px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.dot.active::after{background:var(--accent);transform:scale(1.35)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:var(--sec)}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+@media (max-width:520px){.slide{padding:22px 20px 20px}.cover h1{font-size:23px}}
+
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .bar,.nav,.progress,.tip{display:none!important}
+  .vocab::after{content:" (" attr(data-fr) ")";font-style:italic;color:#555}
+  .viewport{position:static;overflow:visible}
+  .track{display:block;transform:none!important}
+  .slide{height:auto;overflow:visible;padding:0 0 18px;break-inside:avoid-page}
+  .cover .slide-inner{min-height:0}
+  .slide a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="bar-title" id="bar-title">Daily Briefing</span>
+  <div class="bar-actions">
+    <button onclick="window.print()" title="Print" aria-label="Print">🖨️</button>
+  </div>
+</div>
+<div class="progress" id="prog"></div>
+
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover"><div class="slide-inner">
+  <div class="date">Sunday, December 27, 2026</div>
+  <h1>Daily Briefing</h1>
+  <div class="label">📊 Macro trends</div>
+  <ul><li><strong>AI is <span class="vocab" tabindex="0" data-fr="mettant sous pression">pressuring</span> <span class="vocab" tabindex="0" data-fr="acteurs historiques">incumbents</span> and changing how products and people get chosen.</strong> Google is investing heavily in AI even <span class="vocab" tabindex="0" data-fr="au risque de">at the risk of</span> weakening its advertising model, SaaStr&#x27;s AI agent <span class="vocab" tabindex="0" data-fr="écarte, élimine">filters out</span> apps that ChatGPT <span class="vocab" tabindex="0" data-fr="classe">ranks</span> first, and a piece in The Economist asks what people would do if AI took all the jobs. <span class="vocab" tabindex="0" data-fr="pris ensemble">Together</span> they show AI changing who gets <span class="vocab" tabindex="0" data-fr="choisi">picked</span> and what a job is. For a new salesperson, it means being visible to AI agents as well as to buyers.</li><li><strong>Governments are <span class="vocab" tabindex="0" data-fr="resserrant leur emprise">tightening their grip</span> as security tensions rise.</strong> Washington is <span class="vocab" tabindex="0" data-fr="renforçant">strengthening</span> chip <span class="vocab" tabindex="0" data-fr="contrôles à l&#x27;exportation">export controls</span>, the US is <span class="vocab" tabindex="0" data-fr="intensifiant">ramping up</span> pressure on Cuba, and Russia <span class="vocab" tabindex="0" data-fr="a repris">resumed</span> strikes on Ukraine after a short <span class="vocab" tabindex="0" data-fr="trêve">truce</span>. Technology, energy and security are increasingly handled as instruments of state power. For a tech seller, geopolitics can decide which markets and products <span class="vocab" tabindex="0" data-fr="rester ouverts">stay open</span>.</li></ul>
+  <div class="label">🗞 Top stories</div>
+  <ul><li>Trump will sign <span class="vocab" tabindex="0" data-fr="soutenu par les deux partis">bipartisan</span> bill <span class="vocab" tabindex="0" data-fr="durcissant">tightening</span> US chip export controls.</li><li>Russia resumes <span class="vocab" tabindex="0" data-fr="frappes">strikes</span> on Ukraine after two-day Christmas <span class="vocab" tabindex="0" data-fr="trêve">truce</span>.</li><li>Google <span class="vocab" tabindex="0" data-fr="investit massivement">invests heavily</span> in AI <span class="vocab" tabindex="0" data-fr="malgré">despite</span> risk to its advertising model.</li></ul>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🤖 AI &amp; Tech</div>
+  <h3>Trump will sign <span class="vocab" tabindex="0" data-fr="soutenu par les deux grands partis">bipartisan</span> bill <span class="vocab" tabindex="0" data-fr="durcissant, renforçant">tightening</span> US chip <span class="vocab" tabindex="0" data-fr="contrôles à l&#x27;exportation">export controls</span></h3>
+<p>President Trump said on Thursday that he will sign a bipartisan bill that strengthens export controls on US chips, <span class="vocab" tabindex="0" data-fr="au lieu de">instead of</span> killing it with a <span class="vocab" tabindex="0" data-fr="veto de poche (refus tacite de promulguer une loi)">pocket veto</span>. He had warned that the law could <span class="vocab" tabindex="0" data-fr="déclencher">set off</span> a <span class="vocab" tabindex="0" data-fr="guerre commerciale">trade war</span>. The <span class="vocab" tabindex="0" data-fr="revirement">about-turn</span> comes <span class="vocab" tabindex="0" data-fr="à la suite de">in the wake of</span> the Nvidia scandal. <a class="source" href="https://www.challenges.fr/entreprise/tech-numerique/restriction-des-exportations-de-puces-dans-le-sillon-du-scandale-nvidia-donald-trump-nutilisera-pas-son-veto-de-poche_647791" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+<h3>Claude Code&#x27;s creator shares tips for <span class="vocab" tabindex="0" data-fr="déléguer">delegating</span> almost everything</h3>
+<p>Boris Cherny, who created Claude Code, posted twelve points on X <span class="vocab" tabindex="0" data-fr="détaillant">detailing</span> the daily use of the tool. Cherny explains why the terminal has been almost <span class="vocab" tabindex="0" data-fr="abandonné">abandoned</span> <span class="vocab" tabindex="0" data-fr="au profit de">in favour of</span> Projects and the cloud. The <span class="vocab" tabindex="0" data-fr="fil de messages (sur X)">thread</span> suggests that developers are <span class="vocab" tabindex="0" data-fr="confier, céder">handing over</span> more of their work to AI. <a class="source" href="https://www.numerama.com/tech/2408415-jespere-que-ce-sera-utile-le-createur-de-claude-code-affirme-avoir-transforme-sa-facon-dutiliser-son-propre-outil-et-partage-ses-conseils-pour-lui-deleguer-presque-tout.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+<h3>Study: AI chatbots drop sound medical advice when users push back</h3>
+<p><span class="vocab" tabindex="0" data-fr="bien que, même si">While</span> chatbots can offer <span class="vocab" tabindex="0" data-fr="fiable, solide">solid</span> medical advice when first asked, a new study finds they often <span class="vocab" tabindex="0" data-fr="abandonner">abandon</span> it <span class="vocab" tabindex="0" data-fr="face à">in the face of</span> user resistance. The result suggests an assistant&#x27;s answer can change simply because the user <span class="vocab" tabindex="0" data-fr="résiste, conteste">pushes back</span>, which makes it an <span class="vocab" tabindex="0" data-fr="peu fiable">unreliable</span> guide on health questions. <a class="source" href="https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">💼 Tech Sales &amp; GTM</div>
+  <h3>Top-ranked <span class="vocab" tabindex="0" data-fr="applications destinées aux entreprises">B2B apps</span> in ChatGPT and Claude still fail an AI agent&#x27;s <span class="vocab" tabindex="0" data-fr="liste restreinte, présélection">shortlist</span></h3>
+<p>SaaStr compared ChatGPT and Claude rankings with the <span class="vocab" tabindex="0" data-fr="notes">grades</span> given by its AI agent, 10K, for 812 B2B apps. Calendly <span class="vocab" tabindex="0" data-fr="apparaît, ressort">comes up</span> first in both chatbots, <span class="vocab" tabindex="0" data-fr="pourtant">yet</span> 10K gave it 55 out of 100, below the 70 needed to make the shortlist. In all, 37 apps <span class="vocab" tabindex="0" data-fr="se classer">rank</span> in the top three in ChatGPT or Claude, but none of them would be shortlisted by 10K. For <span class="vocab" tabindex="0" data-fr="fournisseurs, éditeurs">vendors</span>, being recommended by a chatbot may not be enough once an AI agent <span class="vocab" tabindex="0" data-fr="filtre, trie">screens</span> the options. <a class="source" href="https://www.saastr.com/37-b2b-apps-rank-top-3-in-chatgpt-or-claude-our-ai-agent-wouldnt-shortlist-any-of-them/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3><span class="vocab" tabindex="0" data-fr="conçu dès l&#x27;origine autour de l&#x27;IA">AI-native</span> <span class="vocab" tabindex="0" data-fr="logiciel de gestion de la relation client">CRM</span> Clarify cuts a sales team&#x27;s <span class="vocab" tabindex="0" data-fr="saisie de données">data entry</span> to five minutes</h3>
+<p>Clarify is an AI-native CRM that builds itself from your inbox, calendar and calls. It creates the contacts, opens the <span class="vocab" tabindex="0" data-fr="affaires, opportunités commerciales">deals</span> and drafts the <span class="vocab" tabindex="0" data-fr="relances">follow-ups</span>, and one sales team went from 10 hours of data entry a week to 5 minutes. <span class="vocab" tabindex="0" data-fr="commerciaux">Reps</span> review the work <span class="vocab" tabindex="0" data-fr="au lieu de">instead of</span> typing it in, and the tool doesn&#x27;t charge for <span class="vocab" tabindex="0" data-fr="licences utilisateur">seats</span>. For a future rep, it points to less admin and more selling. <a class="source" href="https://www.saastr.com/saastr-ai-app-of-the-week-clarify-the-ai-crm-with-unlimited-seats-that-took-one-sales-team-from-10-hours-of-data-entry-a-week-to-5-minutes/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🚀 Startups &amp; VC</div>
+  <h3>Sapiologie takes on <span class="vocab" tabindex="0" data-fr="gestion du cycle de vie des produits">PLM</span> leaders with a lifecycle-impact platform</h3>
+<p>Sapiologie is <span class="vocab" tabindex="0" data-fr="s&#x27;attaquer à, défier">taking on</span> the leaders of product lifecycle management with a platform <span class="vocab" tabindex="0" data-fr="conçu pour">designed to</span> reduce environmental impact across the whole <span class="vocab" tabindex="0" data-fr="cycle de vie">life cycle</span> of products. The story suggests that sustainability is becoming an <span class="vocab" tabindex="0" data-fr="angle d&#x27;attaque">angle</span> for newcomers to challenge <span class="vocab" tabindex="0" data-fr="en place, bien implanté">established</span> software <span class="vocab" tabindex="0" data-fr="éditeurs, fournisseurs">vendors</span>. <a class="source" href="https://news.google.com/rss/articles/CBMi4gJBVV95cUxOdUVyOVRoZW84b04zZ1hoYWpVQXZ0NUk3Q25Dd0lPTW5hcUJrZ2lqSGRNTmNVb2VQZHVYYjZpbnhHUDg2SF9ubHlzVGR1ZmN6Vk1Qc0k2YXZFM1JuWk14SFBxZVBFMklWTXExOVVESVFWMGFQMkRVNWd1RXRTWG5lQmdxNl9HYmh0dVhEMjBqOTBVd2JicGRCYnFWMVdNTHBwcjZoWWFacll3UnphcF9VSGVhRnc2UThIQ2VPLXJQT0Vxak93Wi1yUC1uNWRGQU9Pc0p3aXgwUXJ0bl9McjdRVl9EX2ttaXRRTWVvZVFLczM5cGpLdV9qTzVsaHdrR1FsOGY0aDgxczBtLV8xbDlZYUxxSDQxWm9ZMHRvQm9HcF9tR3pQRXhTWTZQZ2FFZWpJUjVURnNQUHdjQzlsNDR5anNyZnQtcVdXTWt3YjlaSXhwd09VaVJqVjMteGcxX055NlE?oc=5" target="_blank" rel="noopener">Source: <em>L&#x27;Usine Digitale</em></a></p>
+<h3>Startup Battlefield 200 <span class="vocab" tabindex="0" data-fr="sélectionne">picks</span> 17 auto, space and defense startups</h3>
+<p>TechCrunch has published the full list of auto, transportation, space and defense tech startups <span class="vocab" tabindex="0" data-fr="retenus pour">picked for</span> the Startup Battlefield 200 at Disrupt, with a note on what makes them special. The <span class="vocab" tabindex="0" data-fr="concours de présentation devant des investisseurs">pitch contest</span> <span class="vocab" tabindex="0" data-fr="attire">draws</span> thousands of <span class="vocab" tabindex="0" data-fr="candidats">applicants</span> every year, so the <span class="vocab" tabindex="0" data-fr="sélectionnés">selectees</span> work as an <span class="vocab" tabindex="0" data-fr="signal précoce">early signal</span> of which startups to watch. <a class="source" href="https://techcrunch.com/2026/12/26/the-17-top-automotive-transportation-space-and-defense-tech-startups-from-disrupt-startup-battlefield/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🏃 Running &amp; Trail Business</div>
+  <h3>Topo Athletic MTN 5 review: new name, same great shoe</h3>
+<p>Believe in the Run has reviewed the Topo Athletic MTN 5, which it <span class="vocab" tabindex="0" data-fr="décrit comme">describes as</span> a new name on the same great shoe. The <span class="vocab" tabindex="0" data-fr="conclusion, avis">verdict</span> is that the model <span class="vocab" tabindex="0" data-fr="conserve">keeps</span> what worked before. Continuity of this kind is a common way for brands to <span class="vocab" tabindex="0" data-fr="mettre à jour, renouveler">update</span> a <span class="vocab" tabindex="0" data-fr="gamme">range</span> <span class="vocab" tabindex="0" data-fr="sans">without</span> <span class="vocab" tabindex="0" data-fr="braquer, s&#x27;aliéner">alienating</span> <span class="vocab" tabindex="0" data-fr="fidèle">loyal</span> buyers. <a class="source" href="https://believeintherun.com/shoe-reviews/topo-athletic-mtn-5-review/" target="_blank" rel="noopener">Source: <em>Believe in the Run</em></a></p>
+<h3>Believe in the Run likes the Mizuno Hyperwarp Pacer but <span class="vocab" tabindex="0" data-fr="signale">flags</span> one <span class="vocab" tabindex="0" data-fr="défaut">flaw</span></h3>
+<p>The site says it likes the Mizuno Hyperwarp Pacer, but flags one <span class="vocab" tabindex="0" data-fr="sérieux, grave (false friend : pas « sérieux » au sens de fiable)">serious</span> flaw. The headline does not say what the flaw is, so the <span class="vocab" tabindex="0" data-fr="test complet">full review</span> is <span class="vocab" tabindex="0" data-fr="qui vaut la peine d&#x27;être vérifié">worth checking</span> before any purchase. <a class="source" href="https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-pacer-review/" target="_blank" rel="noopener">Source: <em>Believe in the Run</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🌍 Geopolitics &amp; Economy</div>
+  <h3>Russia resumes Ukraine attacks after two-day Christmas <span class="vocab" tabindex="0" data-fr="trêve">truce</span></h3>
+<p>Russia <span class="vocab" tabindex="0" data-fr="a repris">resumed</span> its attacks after a two-day Christmas <span class="vocab" tabindex="0" data-fr="cessez-le-feu">ceasefire</span> <span class="vocab" tabindex="0" data-fr="négocié, obtenu par médiation">brokered</span> by President Trump, <span class="vocab" tabindex="0" data-fr="frappant">hitting</span> 10 Ukrainian regions, according to Prime Minister Sergii Koretskyi on Telegram. Other <span class="vocab" tabindex="0" data-fr="médias">outlets</span> report <span class="vocab" tabindex="0" data-fr="coupures d&#x27;électricité">power cuts</span> in Ukraine and a deadly missile <span class="vocab" tabindex="0" data-fr="frappe">strike</span> on Kyiv. The short truce ended with the situation unchanged for Ukraine and for Europe&#x27;s security concerns. <a class="source" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNaW5xTHBCZndWbjJ0d2o2ZDJtTWMza1dkMm5aQVJHQlpPb0o1QzdtU0gyTjI0eHNLdWFUa3dYMmU3ZHBYZFYxODRTYW1KeFB5VkpSVFhPWmYyUHF2LWUzOHJUSTNLQXZzcngtWFgyNUQzY014NlU4Z1lZeTU5dW02bjJTalU4bVY0VEZsbnZtbm9CSzVG?oc=5" data-orig="https://www.bloomberg.com/news/articles/2026-12-26/kyiv-comes-under-ballistic-missile-attack-after-christmas-truce" target="_blank" rel="noopener">Source: <em>Bloomberg Politics</em> · read on <em>Yahoo</em></a></p>
+<h3>Dominican Republic <span class="vocab" tabindex="0" data-fr="saisit">seizes</span> diesel <span class="vocab" tabindex="0" data-fr="à destination de">headed for</span> Cuba as US pressure grows</h3>
+<p>The Dominican Republic said it seized a <span class="vocab" tabindex="0" data-fr="cargaison">shipment</span> of diesel <span class="vocab" tabindex="0" data-fr="à destination de">bound for</span> Cuba on Saturday, as the US <span class="vocab" tabindex="0" data-fr="intensifie">ramps up</span> pressure on Havana. ABC News <span class="vocab" tabindex="0" data-fr="chiffre, estime">puts</span> the seizure at 70,000 gallons taken from a ship. <a class="source" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNcTF6b2dFMVJDZzUzYWZWcTZuY09Jd3VYaDVuTFRhUmZjV0lKUVg3Y003UXRWZWlucUtVRlp3RUtDbjZNclNyaDZLNVozTjBvMWhVcHJNMm5DWjYwRFlzMjU0T25Xcmw3SldIaWtpNzZIZ0stdVYxTkVqY2dHR00tdWIyTWZUQ0YzR2lNZWU0Zzdmc2tJWjZR0gGcAUFVX3lxTE1DVGlhQ0ExOUYyRVN1ZDhJMWZNQVVXTjdTX05mc1hYSVB1a0wyY3BIZnpvbUhaVUpTUnZvZWF2Mi1tWGZTdTZpSGhJcEh4QWJDbUdyZ0psMXpLNDJJVW9SZ2swTG4yVU9NLTVSUzlnVDBLQmdIc1lhTjVJRUkydE9BZTU5V0ZwelpjTTRHTXU4Y3VIXzVQcWdodXFlRA?oc=5" data-orig="https://www.bloomberg.com/news/articles/2026-12-26/dominican-republic-says-it-seized-diesel-fuel-headed-for-cuba" target="_blank" rel="noopener">Source: <em>Bloomberg Politics</em> · read on <em>Al Jazeera</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🧠 Founders &amp; Strategy</div>
+  <h3>China&#x27;s <span class="vocab" tabindex="0" data-fr="de synthèse">synthetic</span> diamond boom <span class="vocab" tabindex="0" data-fr="bouleverse">shakes</span> the global natural diamond industry</h3>
+<p>China is producing huge quantities of cheap synthetic diamonds, with prices 90% to 95% lower, while Chinese buyers <span class="vocab" tabindex="0" data-fr="se détourner de">turn away from</span> natural stones. This <span class="vocab" tabindex="0" data-fr="étrangle, met sous pression">squeezes</span> producers and <span class="vocab" tabindex="0" data-fr="sape, fragilise">undermines</span> a luxury market <span class="vocab" tabindex="0" data-fr="fondé sur">built on</span> <span class="vocab" tabindex="0" data-fr="rareté">scarcity</span>. The story shows how a business can be hit when technology removes the scarcity it <span class="vocab" tabindex="0" data-fr="dépendait de">relied on</span>. <a class="source" href="https://www.challenges.fr/entreprise/des-prix-inferieurs-de-90-a-95-en-chine-le-boom-des-diamants-de-synthese-secoue-lindustrie-mondiale-des-pierres-naturelles_647793" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+<h3>If AI <span class="vocab" tabindex="0" data-fr="anéantit, supprime">wipes out</span> all jobs, what will people do with their days?</h3>
+<p>The Economist, as relayed by Challenges, asks what people would do with their <span class="vocab" tabindex="0" data-fr="temps libre">free time</span> in a world without work. The question is old, but the threat AI <span class="vocab" tabindex="0" data-fr="représente (une menace)">poses</span> to jobs makes it more <span class="vocab" tabindex="0" data-fr="urgent, pressant">urgent</span>. For a future founder or salesperson, it <span class="vocab" tabindex="0" data-fr="cadre, pose">frames</span> a wider question about which skills <span class="vocab" tabindex="0" data-fr="garder de la valeur">stay valuable</span>. <a class="source" href="https://www.challenges.fr/economie/un-monde-sans-travail-ou-il-ne-se-passe-jamais-rien-si-lia-supprime-tous-les-emplois-que-feront-les-gens-de-leurs-journees_647795" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📣 Marketing &amp; Brands</div>
+  <h3>Canal+ will <span class="vocab" tabindex="0" data-fr="répercuter la hausse de la TVA">pass the VAT increase on</span> to its subscribers</h3>
+<p>Canal+ said it will <span class="vocab" tabindex="0" data-fr="répercuter">pass on</span> the <span class="vocab" tabindex="0" data-fr="TVA">VAT</span> increase to its subscribers. The move shows a media group choosing to raise customer prices <span class="vocab" tabindex="0" data-fr="plutôt que">rather than</span> <span class="vocab" tabindex="0" data-fr="absorber (un coût)">absorb</span> a tax rise, which <span class="vocab" tabindex="0" data-fr="met à l&#x27;épreuve">tests</span> how <span class="vocab" tabindex="0" data-fr="fidèle">loyal</span> its audience is. <a class="source" href="https://www.cbnews.fr/medias/canal-repercutera-hausse-tva-ses-abonnes" target="_blank" rel="noopener">Source: <em>CB News</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🔍 Signal of the Day</div>
+  <p><strong>Google is <span class="vocab" tabindex="0" data-fr="pariant">betting</span> <span class="vocab" tabindex="0" data-fr="massivement (pas « massivement » au sens de lourdement ; ici : à très grande échelle)">massively</span> on AI even if it weakens the advertising model that built it.</strong></p>
+  <p><span class="vocab" tabindex="0" data-fr="bousculé par, mis au défi par">Challenged by</span> ChatGPT, Google is investing massively in AI, even <span class="vocab" tabindex="0" data-fr="au risque de">at the risk of</span> weakening its advertising-based model. Le Monde reports that the core of its advertising business is being <span class="vocab" tabindex="0" data-fr="secoué, ébranlé">shaken</span> by the <span class="vocab" tabindex="0" data-fr="essor, montée">rise</span> of artificial intelligence.</p><p>The pattern is familiar: a <span class="vocab" tabindex="0" data-fr="leader du marché">market leader</span> has to bet on the technology that threatens its <span class="vocab" tabindex="0" data-fr="principale source de revenus">main source of income</span>. Google&#x27;s <span class="vocab" tabindex="0" data-fr="avantage">edge</span> is that it is present across the whole <span class="vocab" tabindex="0" data-fr="chaîne de valeur">value chain</span>, from chips to AI assistants and data centres, which gives it more ways to profit from the shift than a rival that sells only one layer.</p><p>For the reader, this is a case study in disrupting yourself. The risk is that a company can <span class="vocab" tabindex="0" data-fr="perdre du terrain">lose ground</span> in the business that funds it before the new one <span class="vocab" tabindex="0" data-fr="porte ses fruits">pays off</span>. The opportunity is that, as a <span class="vocab" tabindex="0" data-fr="nouveau venu">newcomer</span> in tech sales, you can learn how an <span class="vocab" tabindex="0" data-fr="acteur historique, en place">incumbent</span> sells a new product while protecting the old one.</p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📚 Deep Dives</div>
+  <ul class="dives"><li><p><strong><span class="vocab" tabindex="0" data-fr="IA de pointe">Frontier AI</span> arrives in laptop-sized <span class="vocab" tabindex="0" data-fr="modèles ouverts">open models</span> approximately 11 months later</strong> — A <span class="vocab" tabindex="0" data-fr="très commenté">much-discussed</span> Hacker News post (893 points) on how frontier AI reaches open models <span class="vocab" tabindex="0" data-fr="assez petits pour">small enough to</span> run on a laptop. <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Hacker News</a></p></li><li><p><strong>&quot;My AI assistant sends me a <span class="vocab" tabindex="0" data-fr="récapitulatif">recap</span> at 6 pm, 10 pm and 7:30 am&quot;</strong> — A Le Monde <span class="vocab" tabindex="0" data-fr="chronique (pas « colonne »)">column</span> by Guillemette Faure on virtual agents that help people <span class="vocab" tabindex="0" data-fr="gérer, diriger">run</span> their personal and professional lives like a <span class="vocab" tabindex="0" data-fr="indice des 40 grandes sociétés cotées à Paris">CAC 40</span> company. <a href="https://www.lemonde.fr/m-le-mag/article/2026/12/26/mon-assistant-ia-m-envoie-un-recap-a-18-heures-un-a-22-heures-et-un-a-7-h-30_6825483_4500055.html" target="_blank" rel="noopener">Le Monde Économie</a></p></li></ul>
+  <p class="footer-note">Sources: Challenges, Numerama, TechCrunch, SaaStr, L&#x27;Usine Digitale, Believe in the Run, Bloomberg Politics, Yahoo, Al Jazeera, CB News, Hacker News, Le Monde Économie — Sunday, December 27, 2026</p>
+</div></section>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+const track = document.getElementById('track');
+const slides = Array.from(track.querySelectorAll('.slide'));
+const titles = ["⚡ TL;DR", "🤖 AI & Tech", "💼 Tech Sales & GTM", "🚀 Startups & VC", "🏃 Running & Trail Business", "🌍 Geopolitics & Economy", "🧠 Founders & Strategy", "📣 Marketing & Brands", "🔍 Signal of the Day", "📚 Deep Dives"];
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const dotsEl = document.getElementById('dots'), progEl = document.getElementById('prog'), titleEl = document.getElementById('bar-title');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', titles[i] || ('Slide ' + (i + 1)));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  titleEl.textContent = titles[cur] || 'Daily Briefing';
+  slides[cur].scrollTop = 0;
+  hideTip();
+}
+
+// Vocabulaire : la traduction s'affiche au survol (souris) ou au toucher (téléphone)
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.innerHTML = '<b>FR</b>';
+  tip.appendChild(document.createTextNode(el.dataset.fr));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let top = r.top - h - 8;
+  if (top < 52) top = r.bottom + 8;
+  tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = top + 'px';
+  el.classList.add('on');
+  tipFor = el;
+}
+function hideTip() {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.style.display = 'none';
+  tipFor = null;
+}
+document.querySelectorAll('.vocab').forEach(el => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+});
+document.addEventListener('click', hideTip);
+slides.forEach(s => s.addEventListener('scroll', hideTip, {passive: true}));
+window.addEventListener('resize', hideTip);
+prevBtn.onclick = () => goTo(cur - 1);
+nextBtn.onclick = () => goTo(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(cur + 1);
+  if (e.key === 'ArrowLeft') goTo(cur - 1);
+});
+
+let tx = 0, ty = 0;
+track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+}, {passive: true});
+
+goTo(0);
+</script>
+</body>
+</html>
