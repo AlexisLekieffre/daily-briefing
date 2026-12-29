@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Briefing · 2026-12-29</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--muted:#666;--accent:#1a4f8f;--sec:#f0efe9;--border:#e0ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);height:100vh;height:100dvh;overflow:hidden}
+
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.bar-title{font-size:13px;font-weight:600;opacity:.75}
+.bar-actions{display:flex;gap:6px}
+.bar button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.progress{position:fixed;top:44px;left:0;height:2px;background:var(--accent);transition:width .3s;z-index:100}
+
+.viewport{position:fixed;top:44px;left:0;right:0;bottom:56px;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:28px 32px 24px}
+.slide-inner{max-width:720px;margin:0 auto}
+
+.slide-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.slide h3{font-size:15px;font-weight:700;margin:20px 0 5px;line-height:1.35}
+.slide h3:first-of-type{margin-top:0}
+.slide p{font-size:14px;line-height:1.6;margin-bottom:10px}
+.slide a{color:var(--accent);text-decoration:none}
+.slide a:hover{text-decoration:underline}
+.slide em{color:var(--muted);font-style:italic}
+.source{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+
+.cover .slide-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.cover h1{font-size:26px;font-weight:700;border-bottom:2px solid var(--fg);padding-bottom:10px;margin-bottom:20px}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.cover ul{list-style:none;margin-bottom:18px}
+.cover li{font-size:14px;line-height:1.65;margin-bottom:8px;padding-left:16px;position:relative}
+.cover li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.dives{list-style:none}
+.dives li{margin-bottom:14px}
+.dives p{margin-bottom:0}
+.footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.vocab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.vocab:hover,.vocab.on{background:#e6eef8}
+.vocab:focus{outline:none}
+.tip{position:fixed;display:none;z-index:200;max-width:260px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.tip b{font-weight:600;color:#9cc2f0;margin-right:6px;font-size:11px;letter-spacing:.05em}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:16px;height:16px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.dot.active::after{background:var(--accent);transform:scale(1.35)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:var(--sec)}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+@media (max-width:520px){.slide{padding:22px 20px 20px}.cover h1{font-size:23px}}
+
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .bar,.nav,.progress,.tip{display:none!important}
+  .vocab::after{content:" (" attr(data-fr) ")";font-style:italic;color:#555}
+  .viewport{position:static;overflow:visible}
+  .track{display:block;transform:none!important}
+  .slide{height:auto;overflow:visible;padding:0 0 18px;break-inside:avoid-page}
+  .cover .slide-inner{min-height:0}
+  .slide a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="bar-title" id="bar-title">Daily Briefing</span>
+  <div class="bar-actions">
+    <button onclick="window.print()" title="Print" aria-label="Print">🖨️</button>
+  </div>
+</div>
+<div class="progress" id="prog"></div>
+
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover"><div class="slide-inner">
+  <div class="date">Tuesday, December 29, 2026</div>
+  <h1>Daily Briefing</h1>
+  <div class="label">📊 Macro trends</div>
+  <ul><li><strong>AI demand is <span class="vocab" tabindex="0" data-fr="réécrire">rewriting</span> software economics, and customer growth is <span class="vocab" tabindex="0" data-fr="se diviser">splitting</span> between winners and losers.</strong> OpenAI has reset Codex quotas three times in three days while its servers feel the strain, and six B2B and AI companies <span class="vocab" tabindex="0" data-fr="publié (des résultats)">posted</span> very different <span class="vocab" tabindex="0" data-fr="nouveau client net">net new customer</span> numbers. Norwest finds inbound <span class="vocab" tabindex="0" data-fr="tombé à">down to</span> 29% of pipeline. For you, it means that the way vendors <span class="vocab" tabindex="0" data-fr="fixer le prix de">price</span> and sell is shifting, so tech sales roles will <span class="vocab" tabindex="0" data-fr="s&#x27;appuyer sur">lean on</span> proving value <span class="vocab" tabindex="0" data-fr="plutôt que">rather than</span> waiting for leads.</li><li><strong>Politics now <span class="vocab" tabindex="0" data-fr="façonne">shapes</span> trade, chips and industry, from Washington to Berlin.</strong> Trump is letting the AI chip <span class="vocab" tabindex="0" data-fr="restrictions">curbs</span> on China become law, Singapore is charging Megaspeed over Nvidia servers, and Le Monde says Chinese competition has <span class="vocab" tabindex="0" data-fr="a fait basculer le modèle exportateur allemand">tipped Germany&#x27;s export model over</span>. <span class="vocab" tabindex="0" data-fr="pendant ce temps">Meanwhile</span> the strikes on Havana add another <span class="vocab" tabindex="0" data-fr="source de risque géopolitique">source of geopolitical risk</span>. For you, it means that supply chains and customers can be <span class="vocab" tabindex="0" data-fr="remodelé">reshaped</span> by decisions <span class="vocab" tabindex="0" data-fr="loin de">far from</span> the market.</li></ul>
+  <div class="label">🗞 Top stories</div>
+  <ul><li>Trump lets the AI chip <span class="vocab" tabindex="0" data-fr="restrictions">curbs</span> on China <span class="vocab" tabindex="0" data-fr="devenir loi">become law</span>.</li><li>Trump calls Cuba a <span class="vocab" tabindex="0" data-fr="menace directe">direct threat</span> after <span class="vocab" tabindex="0" data-fr="frappes">strikes</span> on Havana.</li><li><span class="vocab" tabindex="0" data-fr="nouveaux clients nets">Net new customers</span> <span class="vocab" tabindex="0" data-fr="se diviser">split</span> sharply across six B2B and AI companies.</li></ul>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🤖 AI &amp; Tech</div>
+  <h3>Trump refuses to sign AI chip export bill but lets it become law</h3>
+<p>President Donald Trump said he will not sign a bill <span class="vocab" tabindex="0" data-fr="limiter, restreindre">limiting</span> China&#x27;s access to <span class="vocab" tabindex="0" data-fr="de pointe (pas « avancé »)">advanced</span> AI chips, but he will <span class="vocab" tabindex="0" data-fr="le laisser devenir loi">allow it to become law</span>. In a Truth Social post on Sunday, he called the legislation &quot;<span class="vocab" tabindex="0" data-fr="malavisé, mal conçu">misguided</span>&quot; and said it would do serious damage. Letting the bill through without a signature means the new <span class="vocab" tabindex="0" data-fr="restrictions">curbs</span> are on course to <span class="vocab" tabindex="0" data-fr="entrer en vigueur">take effect</span> <span class="vocab" tabindex="0" data-fr="malgré">despite</span> his criticism, which keeps the AI chip supply chain politically <span class="vocab" tabindex="0" data-fr="exposé, vulnérable">exposed</span>. <a class="source" href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act" target="_blank" rel="noopener">Source: <em>The Verge</em></a></p>
+<h3>Singapore charges Megaspeed over $162 million of Nvidia-chip servers</h3>
+<p>Singapore has <span class="vocab" tabindex="0" data-fr="inculpé, mis en accusation">charged</span> Megaspeed, the company <span class="vocab" tabindex="0" data-fr="lié à">tied to</span> the Nvidia scandal, over the <span class="vocab" tabindex="0" data-fr="présumé, supposé">alleged</span> illegal <span class="vocab" tabindex="0" data-fr="transfert, cession">transfer</span> of about $162 million in servers containing Nvidia chips. The case is <span class="vocab" tabindex="0" data-fr="distinct de">separate from</span> the U.S. export investigation, and the company is <span class="vocab" tabindex="0" data-fr="attendu de nouveau devant le tribunal">due back in court</span> in late February. It shows that <span class="vocab" tabindex="0" data-fr="application (d&#x27;une règle), contrôle">enforcement</span> of chip controls is <span class="vocab" tabindex="0" data-fr="plus seulement">no longer only</span> an American affair. <a class="source" href="https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+<h3>OpenAI <span class="vocab" tabindex="0" data-fr="remet à zéro">resets</span> Codex usage limits for a third time in three days</h3>
+<p>OpenAI has <span class="vocab" tabindex="0" data-fr="rechargé">refilled</span> Codex <span class="vocab" tabindex="0" data-fr="quotas d&#x27;utilisation">usage quotas</span> for the third time in three days, a Christmas present developers have <span class="vocab" tabindex="0" data-fr="bien accueilli">welcomed</span>. No <span class="vocab" tabindex="0" data-fr="date de fin">end date</span> has been given, and OpenAI&#x27;s servers are starting to <span class="vocab" tabindex="0" data-fr="subir la pression">feel the strain</span>. For the reader, it is a sign of how much demand there is for AI coding tools, and how generous vendors will be to <span class="vocab" tabindex="0" data-fr="gagner en usage, conquérir des utilisateurs">win usage</span>. <a class="source" href="https://www.numerama.com/tech/2408881-je-ne-vous-pensais-pas-si-occupes-openai-remet-encore-les-compteurs-de-codex-a-zero-et-ses-serveurs-commencent-a-le-sentir.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">💼 Tech Sales &amp; GTM</div>
+  <h3><span class="vocab" tabindex="0" data-fr="nouveaux clients nets">Net new customers</span> diverge sharply across six B2B and AI companies</h3>
+<p>Twilio, Cloudflare, HubSpot, Monday, Wix and Figma all <span class="vocab" tabindex="0" data-fr="dépasser (les attentes)">beat</span> expectations on revenue and <span class="vocab" tabindex="0" data-fr="résultats, bénéfices">earnings</span> this fall. On net new customers, <span class="vocab" tabindex="0" data-fr="pourtant, cependant">though</span>, they <span class="vocab" tabindex="0" data-fr="ont pris des directions opposées">went opposite ways</span>: HubSpot was down 52%, Monday down 86% and Cloudflare up 110%. For a future tech seller, it suggests that healthy revenue can <span class="vocab" tabindex="0" data-fr="masquer">hide</span> very different <span class="vocab" tabindex="0" data-fr="acquisition de clients">customer acquisition</span> trends. <a class="source" href="https://www.saastr.com/net-new-customers-are-the-first-number-ai-breaks-hubspot-down-52-monday-down-86-cloudflare-up-110/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>Norwest survey: <span class="vocab" tabindex="0" data-fr="entrant (leads venus du marketing)">inbound</span> falls to 29% of <span class="vocab" tabindex="0" data-fr="portefeuille d&#x27;opportunités commerciales">pipeline</span></h3>
+<p>Norwest&#x27;s fourth annual B2B Sales and Marketing <span class="vocab" tabindex="0" data-fr="référence, étalon de comparaison">Benchmark</span> Report surveyed 190 <span class="vocab" tabindex="0" data-fr="responsables des revenus">revenue leaders</span>. It found that inbound has fallen to 29% of pipeline, the typical <span class="vocab" tabindex="0" data-fr="commercial grands comptes">account executive</span> hits 70% of <span class="vocab" tabindex="0" data-fr="objectif de vente">quota</span>, and low-<span class="vocab" tabindex="0" data-fr="taux de réussite">win-rate</span> teams need 8x <span class="vocab" tabindex="0" data-fr="couverture (pipeline / objectif)">coverage</span>. For someone starting in tech sales, it means outbound work and building a large pipeline matter more than ever. <a class="source" href="https://www.saastr.com/norwest-surveyed-190-b2b-revenue-leaders-inbound-fell-to-29-of-pipeline-the-typical-ae-hits-70-of-quota-and-low-win-rate-teams-need-8x-coverage/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>20VC and SaaStr predict big <span class="vocab" tabindex="0" data-fr="petites acquisitions complémentaires">tuck-ins</span> and <span class="vocab" tabindex="0" data-fr="licenciements">layoffs</span> for 2027</h3>
+<p>Harry Stebbings, Rory O&#x27;Driscoll and Jason Lemkin offered their 2027 predictions, including $20B tuck-ins, 30% layoffs at growing companies and OpenAI <span class="vocab" tabindex="0" data-fr="racheter">buying</span> Sierra. Rory <span class="vocab" tabindex="0" data-fr="résumé">summed up</span> the two years in one line: 2026 was the year <span class="vocab" tabindex="0" data-fr="agents (IA autonomes)">agents</span> were proved to work, and 2027 <span class="vocab" tabindex="0" data-fr="consiste à, tourne autour de">is about</span> making them work with people. <a class="source" href="https://www.saastr.com/20vc-x-saastr-our-2027-predictions/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🚀 Startups &amp; VC</div>
+  <h3>Ant Group-founded AI firm Robbyant raises $840 million</h3>
+<p>Robbyant, an AI firm <span class="vocab" tabindex="0" data-fr="fondé par">founded by</span> Ant Group, has <span class="vocab" tabindex="0" data-fr="a levé (des fonds)">raised</span> $840 million in a <span class="vocab" tabindex="0" data-fr="tour de financement">funding round</span>. The size of the <span class="vocab" tabindex="0" data-fr="chèque">cheque</span> shows that large investors are still ready to <span class="vocab" tabindex="0" data-fr="soutenir, financer">back</span> AI companies with <span class="vocab" tabindex="0" data-fr="profond, solide">deep</span> corporate roots. <a class="source" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOSktwR3FRM05xR1I1R085dVpRZFptUGppOTV3cHV2TS1oWkFma0ZHUWRVUFFQOG80VmQtS21IcENPci1nOVVteWJWWU1UMzIxZWg4ZUhLWHl1a0pGRm9tbVFWQnBWTVlpaWViTHp3eU5LTlR2ZUc1WVdkejlIbkFkek5rQ0xiUXJVMFFPQ0RrbXpzdHMwU0pOc3dxQWhlZVhnLXRWdExiOWlweDFYdWYwOXRSZWNtQW9iTl9rcENFWQ?oc=5" target="_blank" rel="noopener">Source: <em>Reuters</em></a></p>
+<h3>Ceres raises $65 million for <span class="vocab" tabindex="0" data-fr="photonique (fonctionnant à la lumière)">photonic</span> AI <span class="vocab" tabindex="0" data-fr="inférence (exécution d&#x27;un modèle d&#x27;IA)">inference</span> chips</h3>
+<p>Ceres has <span class="vocab" tabindex="0" data-fr="a levé (des fonds)">raised</span> $65 million for its photonic chips <span class="vocab" tabindex="0" data-fr="conçu pour">designed for</span> AI inference. The round shows that investors are <span class="vocab" tabindex="0" data-fr="soutenir financièrement">backing</span> new chip approaches <span class="vocab" tabindex="0" data-fr="destiné à">aimed at</span> running AI models, <span class="vocab" tabindex="0" data-fr="pas seulement">not only</span> at training them. <a class="source" href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeTB6OFJ2LWlsb1R6dVhmbXNWd21kYkhrRUpQazdraVl5TzhnQjFuYlpSN0pGSUdieWFsdDlIWDgwTkszU0lXVHdDT2JYLXBWZjFYUDRTZU5fMDR3YUI2dGxrUXE4OUl6Z184aV9TNTFCMGRLakpOZ1JzWGNBMEpGd1RqOFJxVUlLWU96aE1lNkc4TUlvV3VyUzFyN3JmOC00RE9ja3k2bloyUkFHNzJDYXdTZlRIRlhTVEprVEFKM0RmS2dEblNUVG9XUUp3U2U5RzJwU1o5dWxnLU55Rk5OVmt3ZDhoZUZuVVBSM0tsRk4?oc=5" target="_blank" rel="noopener">Source: <em>L&#x27;Usine Digitale</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🌍 Geopolitics &amp; Economy</div>
+  <h3>Trump calls Cuba a <span class="vocab" tabindex="0" data-fr="menace directe">direct threat</span> after <span class="vocab" tabindex="0" data-fr="pendant la nuit">overnight</span> <span class="vocab" tabindex="0" data-fr="frappes">strikes</span> on Havana</h3>
+<p>President Donald Trump called Cuba a &quot;direct threat&quot; to the United States after ordering overnight strikes on Havana. That <span class="vocab" tabindex="0" data-fr="affirmation, allégation (pas « réclamation »)">claim</span> is the White House&#x27;s <span class="vocab" tabindex="0" data-fr="justification">justification</span> for the attack, and it <span class="vocab" tabindex="0" data-fr="laisse ouverte">leaves open</span> the question of what <span class="vocab" tabindex="0" data-fr="vient ensuite">comes next</span> between Washington and Havana. <a class="source" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5" target="_blank" rel="noopener">Source: <em>Reuters</em></a></p>
+<h3>Germany&#x27;s export model <span class="vocab" tabindex="0" data-fr="a basculé">tipped over</span> in 2026 under Chinese competition</h3>
+<p>Le Monde says 2026 was the year Germany&#x27;s economic model tipped over. Attacked by China in its industrial <span class="vocab" tabindex="0" data-fr="bastions">strongholds</span>, the <span class="vocab" tabindex="0" data-fr="ancien">former</span> export champion is <span class="vocab" tabindex="0" data-fr="remettre en question">rethinking</span> its <span class="vocab" tabindex="0" data-fr="certitudes">certainties</span> on <span class="vocab" tabindex="0" data-fr="libre-échange">free trade</span>, <span class="vocab" tabindex="0" data-fr="dette publique">public debt</span> and the role of the state. Four major <span class="vocab" tabindex="0" data-fr="ruptures">breaks</span> marked the change. <a class="source" href="https://www.lemonde.fr/economie/article/2026/12/29/2026-l-annee-ou-le-modele-allemand-bouscule-par-la-concurrence-chinoise-a-bascule_6826196_3234.html" target="_blank" rel="noopener">Source: <em>Le Monde International</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🧠 Founders &amp; Strategy</div>
+  <h3>Five lessons for AI founders when OpenAI <span class="vocab" tabindex="0" data-fr="lance, livre (un produit)">ships</span> your <span class="vocab" tabindex="0" data-fr="feuille de route produit">roadmap</span></h3>
+<p>As OpenAI and Anthropic <span class="vocab" tabindex="0" data-fr="s&#x27;étendre vers">expand into</span> new markets, a <span class="vocab" tabindex="0" data-fr="capital-risqueur">venture capitalist</span> and two tech executives share five lessons for AI startup founders. Their aim is to help founders <span class="vocab" tabindex="0" data-fr="rester compétitif">stay competitive</span> and <span class="vocab" tabindex="0" data-fr="réussir (pas « succéder »)">succeed</span> in 2027. For anyone selling to AI startups, it signals that these buyers are worried about big labs <span class="vocab" tabindex="0" data-fr="empiéter sur leur terrain">moving onto their ground</span>. <a class="source" href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+<h3>McCain <span class="vocab" tabindex="0" data-fr="héritière">heiress</span> sues to force family group to buy her shares</h3>
+<p>Eleanor McCain, an heiress of the Canadian frozen-chips <span class="vocab" tabindex="0" data-fr="géant">giant</span>, has <span class="vocab" tabindex="0" data-fr="a engagé une action en justice">brought a legal action</span> to force the family group to buy her <span class="vocab" tabindex="0" data-fr="participation">stake</span> at a <span class="vocab" tabindex="0" data-fr="prix équitable">fair price</span>. She says she <span class="vocab" tabindex="0" data-fr="veut sortir">wants out</span> because of the &quot;perpetuation of patriarchy&quot; inside the company. The <span class="vocab" tabindex="0" data-fr="litige">dispute</span> shows how <span class="vocab" tabindex="0" data-fr="succession, transmission">succession</span> and exit terms can become a strategic risk in a family business. <a class="source" href="https://www.challenges.fr/fortunes/une-heritiere-contre-la-perpetuation-du-patriarcat-cet-empire-de-lagroalimentaire-plonge-dans-un-bras-de-fer-judiciaire_647820" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📣 Marketing &amp; Brands</div>
+  <h3>How Hinge <span class="vocab" tabindex="0" data-fr="courtise, séduit">courts</span> an AI-<span class="vocab" tabindex="0" data-fr="méfiant">wary</span> Gen Z</h3>
+<p>Hinge is still growing while the dating app business <span class="vocab" tabindex="0" data-fr="peine, est en difficulté">struggles</span>. CEO Jackie Jantos says that comes from focusing on what users want: <span class="vocab" tabindex="0" data-fr="y aller doucement avec">going easy on</span> AI for a wary Gen Z, <span class="vocab" tabindex="0" data-fr="renforcer">beefing up</span> safety in India, and keeping the free version <span class="vocab" tabindex="0" data-fr="au premier plan">front and center</span>. It is a reminder that <span class="vocab" tabindex="0" data-fr="retenue">restraint</span> on AI can itself be a brand choice. <a class="source" href="https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🔍 Signal of the Day</div>
+  <p><strong>The US chip <span class="vocab" tabindex="0" data-fr="restrictions">curbs</span> on China will become law without Trump&#x27;s signature, and the <span class="vocab" tabindex="0" data-fr="retombées">fallout</span> is already spreading beyond tech.</strong></p>
+  <p>Congress has passed legislation that will <span class="vocab" tabindex="0" data-fr="restreindre davantage">further restrict</span> China&#x27;s access to <span class="vocab" tabindex="0" data-fr="de pointe (pas « avancé »)">advanced</span> AI chips and chipmaking equipment. President Trump says he will not sign it, calling it &quot;<span class="vocab" tabindex="0" data-fr="malavisé, mal conçu">misguided</span>&quot;, but he will <span class="vocab" tabindex="0" data-fr="le laisser devenir loi">allow it to become law</span>. Grain futures have already <span class="vocab" tabindex="0" data-fr="ont chuté">plunged</span> on fears of Chinese trade <span class="vocab" tabindex="0" data-fr="représailles">retaliation</span>.</p><p>The deeper pattern is that chip policy has become a tool of <span class="vocab" tabindex="0" data-fr="plus large">broader</span> economic conflict. The move hits agriculture markets as well as semiconductors, and <span class="vocab" tabindex="0" data-fr="application (d&#x27;une règle), contrôle">enforcement</span> is spreading: Singapore has now charged Megaspeed over the <span class="vocab" tabindex="0" data-fr="présumé, supposé">alleged</span> illegal transfer of about $162 million in servers containing Nvidia chips, in a case separate from the U.S. export investigation.</p><p>For you, the risk is that supply chains and customer budgets become <span class="vocab" tabindex="0" data-fr="otage de">hostage to</span> politics, so deals tied to AI hardware could stall or <span class="vocab" tabindex="0" data-fr="être repricé, réévalué">reprice</span> <span class="vocab" tabindex="0" data-fr="avec peu de préavis">with little warning</span>. The opportunity is that buyers facing this uncertainty will value sellers who can explain availability and compliance clearly, which is a strong position for a tech salesperson to take.</p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📚 Deep Dives</div>
+  <ul class="dives"><li><p><strong>A Billion <span class="vocab" tabindex="0" data-fr="jetons (unités de texte traitées par une IA)">Tokens</span> in a Backpack</strong> — Tomasz Tunguz shares how his local AI agents <span class="vocab" tabindex="0" data-fr="a traité">processed</span> 1.2 billion tokens in one day, with 73% of his tokens now <span class="vocab" tabindex="0" data-fr="tournant en local">running locally</span>. <a href="https://tomtunguz.com/tokenmaxxing-local-first/" target="_blank" rel="noopener">Tomasz Tunguz</a></p></li><li><p><strong>The AI <span class="vocab" tabindex="0" data-fr="course">race</span> to where?</strong> — An essay questioning what the great AI race is <span class="vocab" tabindex="0" data-fr="censé">meant to</span> achieve, and why it feels like we are <span class="vocab" tabindex="0" data-fr="jamais assez rapide">never moving fast enough</span>. <a href="https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win" target="_blank" rel="noopener">The Verge</a></p></li></ul>
+  <p class="footer-note">Sources: The Verge, TechCrunch, Numerama, SaaStr, Reuters, L&#x27;Usine Digitale, Le Monde International, Challenges, Tomasz Tunguz — Tuesday, December 29, 2026</p>
+</div></section>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+const track = document.getElementById('track');
+const slides = Array.from(track.querySelectorAll('.slide'));
+const titles = ["⚡ TL;DR", "🤖 AI & Tech", "💼 Tech Sales & GTM", "🚀 Startups & VC", "🌍 Geopolitics & Economy", "🧠 Founders & Strategy", "📣 Marketing & Brands", "🔍 Signal of the Day", "📚 Deep Dives"];
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const dotsEl = document.getElementById('dots'), progEl = document.getElementById('prog'), titleEl = document.getElementById('bar-title');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', titles[i] || ('Slide ' + (i + 1)));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  titleEl.textContent = titles[cur] || 'Daily Briefing';
+  slides[cur].scrollTop = 0;
+  hideTip();
+}
+
+// Vocabulaire : la traduction s'affiche au survol (souris) ou au toucher (téléphone)
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.innerHTML = '<b>FR</b>';
+  tip.appendChild(document.createTextNode(el.dataset.fr));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let top = r.top - h - 8;
+  if (top < 52) top = r.bottom + 8;
+  tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = top + 'px';
+  el.classList.add('on');
+  tipFor = el;
+}
+function hideTip() {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.style.display = 'none';
+  tipFor = null;
+}
+document.querySelectorAll('.vocab').forEach(el => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+});
+document.addEventListener('click', hideTip);
+slides.forEach(s => s.addEventListener('scroll', hideTip, {passive: true}));
+window.addEventListener('resize', hideTip);
+prevBtn.onclick = () => goTo(cur - 1);
+nextBtn.onclick = () => goTo(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(cur + 1);
+  if (e.key === 'ArrowLeft') goTo(cur - 1);
+});
+
+let tx = 0, ty = 0;
+track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+}, {passive: true});
+
+goTo(0);
+</script>
+</body>
+</html>
