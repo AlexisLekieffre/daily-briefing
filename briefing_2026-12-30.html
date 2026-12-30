@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Briefing · 2026-12-30</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--muted:#666;--accent:#1a4f8f;--sec:#f0efe9;--border:#e0ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);height:100vh;height:100dvh;overflow:hidden}
+
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.bar-title{font-size:13px;font-weight:600;opacity:.75}
+.bar-actions{display:flex;gap:6px}
+.bar button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.progress{position:fixed;top:44px;left:0;height:2px;background:var(--accent);transition:width .3s;z-index:100}
+
+.viewport{position:fixed;top:44px;left:0;right:0;bottom:56px;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:28px 32px 24px}
+.slide-inner{max-width:720px;margin:0 auto}
+
+.slide-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.slide h3{font-size:15px;font-weight:700;margin:20px 0 5px;line-height:1.35}
+.slide h3:first-of-type{margin-top:0}
+.slide p{font-size:14px;line-height:1.6;margin-bottom:10px}
+.slide a{color:var(--accent);text-decoration:none}
+.slide a:hover{text-decoration:underline}
+.slide em{color:var(--muted);font-style:italic}
+.source{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+
+.cover .slide-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.cover h1{font-size:26px;font-weight:700;border-bottom:2px solid var(--fg);padding-bottom:10px;margin-bottom:20px}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.cover ul{list-style:none;margin-bottom:18px}
+.cover li{font-size:14px;line-height:1.65;margin-bottom:8px;padding-left:16px;position:relative}
+.cover li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.dives{list-style:none}
+.dives li{margin-bottom:14px}
+.dives p{margin-bottom:0}
+.footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.vocab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.vocab:hover,.vocab.on{background:#e6eef8}
+.vocab:focus{outline:none}
+.tip{position:fixed;display:none;z-index:200;max-width:260px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.tip b{font-weight:600;color:#9cc2f0;margin-right:6px;font-size:11px;letter-spacing:.05em}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:16px;height:16px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.dot.active::after{background:var(--accent);transform:scale(1.35)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:var(--sec)}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+@media (max-width:520px){.slide{padding:22px 20px 20px}.cover h1{font-size:23px}}
+
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .bar,.nav,.progress,.tip{display:none!important}
+  .vocab::after{content:" (" attr(data-fr) ")";font-style:italic;color:#555}
+  .viewport{position:static;overflow:visible}
+  .track{display:block;transform:none!important}
+  .slide{height:auto;overflow:visible;padding:0 0 18px;break-inside:avoid-page}
+  .cover .slide-inner{min-height:0}
+  .slide a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="bar-title" id="bar-title">Daily Briefing</span>
+  <div class="bar-actions">
+    <button onclick="window.print()" title="Print" aria-label="Print">🖨️</button>
+  </div>
+</div>
+<div class="progress" id="prog"></div>
+
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover"><div class="slide-inner">
+  <div class="date">Wednesday, December 30, 2026</div>
+  <h1>Daily Briefing</h1>
+  <div class="label">📊 Macro trends</div>
+  <ul><li><strong>AI&#x27;s biggest players are now being tested on security and accountability, not just on capability.</strong> Google&#x27;s <span class="vocab" tabindex="0" data-fr="volé">stolen</span> Gemini code, Meta&#x27;s AI chief predicting AI will <span class="vocab" tabindex="0" data-fr="dépasser">outrun</span> human abilities and the coming congressional questioning of AI bosses all <span class="vocab" tabindex="0" data-fr="vont dans le même sens">point the same way</span>. Public trust and rules are <span class="vocab" tabindex="0" data-fr="rattraper">catching up with</span> the <span class="vocab" tabindex="0" data-fr="rythme">pace</span> of the technology. For you, being able to discuss risk and compliance is becoming part of <span class="vocab" tabindex="0" data-fr="vendre">selling</span> AI.</li><li><strong>Companies are doing more with <span class="vocab" tabindex="0" data-fr="plus petites">smaller</span> teams and <span class="vocab" tabindex="0" data-fr="regarder au-delà de">looking beyond</span> traditional markets.</strong> SaaStr grew revenue about 60% with three humans and 21 agents, while Chinese carmakers <span class="vocab" tabindex="0" data-fr="tout miser sur">bet everything on</span> exports and Pernod Ricard weighs listing its Indian unit. Each is <span class="vocab" tabindex="0" data-fr="réorganiser">rearranging</span> its model around where growth now is. This suggests that <span class="vocab" tabindex="0" data-fr="effectifs">headcount</span> <span class="vocab" tabindex="0" data-fr="seul">alone</span> no longer <span class="vocab" tabindex="0" data-fr="prédit">predicts</span> results.</li></ul>
+  <div class="label">🗞 Top stories</div>
+  <ul><li>Hacker <span class="vocab" tabindex="0" data-fr="vole">steals</span> Gemini 4 Carbon code from Google; FBI <span class="vocab" tabindex="0" data-fr="enquête">investigates</span>.</li><li>Musk and Altman among AI <span class="vocab" tabindex="0" data-fr="patrons">bosses</span> to <span class="vocab" tabindex="0" data-fr="comparaître devant">face</span> Congress.</li><li>US <span class="vocab" tabindex="0" data-fr="isolés">isolated</span> at UN after <span class="vocab" tabindex="0" data-fr="frappes">strikes</span> on Cuba.</li></ul>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🤖 AI &amp; Tech</div>
+  <h3>Hacker steals Gemini 4 Carbon code from a Google <span class="vocab" tabindex="0" data-fr="environnement de test">test environment</span></h3>
+<p>An attacker got into a Google test environment by exploiting a <span class="vocab" tabindex="0" data-fr="faille">flaw</span> <span class="vocab" tabindex="0" data-fr="lié à">tied to</span> an employee&#x27;s identifier and <span class="vocab" tabindex="0" data-fr="copié">copied</span> code from Gemini 4 Carbon, the company&#x27;s most powerful AI model. Google says customer data was not touched, but it <span class="vocab" tabindex="0" data-fr="reste flou">remains vague</span> about what <span class="vocab" tabindex="0" data-fr="exactement">exactly</span> was taken. The breach shows that the models themselves, <span class="vocab" tabindex="0" data-fr="pas seulement">not just</span> user data, are now a <span class="vocab" tabindex="0" data-fr="cible de choix">prime target</span>. <a class="source" href="https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+<h3>Meta&#x27;s AI chief predicts AI will <span class="vocab" tabindex="0" data-fr="dépasser">outrun</span> human abilities</h3>
+<p>Alexandr Wang, Meta&#x27;s 29-year-old AI chief, told startup founders at a private event that the AI his company and others are building would &quot;obviously&quot; outrun their <span class="vocab" tabindex="0" data-fr="capacités">capabilities</span> <span class="vocab" tabindex="0" data-fr="à un moment donné">at some point</span>. The New York Times <span class="vocab" tabindex="0" data-fr="s&#x27;est procuré (et non « obtenu »)">obtained</span> a recording of the remarks. They <span class="vocab" tabindex="0" data-fr="cadrent mal avec">sit awkwardly with</span> the <span class="vocab" tabindex="0" data-fr="optimiste">upbeat</span> story Meta tells in public, which makes the <span class="vocab" tabindex="0" data-fr="fuite">leak</span> a <span class="vocab" tabindex="0" data-fr="problème de crédibilité">credibility problem</span> for the company. <a class="source" href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener">Source: <em>The Verge</em></a></p>
+<h3>Musk and Altman among AI bosses to <span class="vocab" tabindex="0" data-fr="comparaître devant">face</span> US Congress</h3>
+<p>Elon Musk and Sam Altman are among the AI bosses who will face the US Congress as Democrats <span class="vocab" tabindex="0" data-fr="chercher à">seek to</span> <span class="vocab" tabindex="0" data-fr="réguler">regulate</span> the technology. For the industry, it signals that safety <span class="vocab" tabindex="0" data-fr="règles">rules</span> are <span class="vocab" tabindex="0" data-fr="passer des discours à">moving from talk to</span> a formal political test. Anyone selling AI to enterprises should <span class="vocab" tabindex="0" data-fr="s&#x27;attendre à (et non « attendre »)">expect</span> <span class="vocab" tabindex="0" data-fr="acheteurs">buyers</span> to ask harder questions about <span class="vocab" tabindex="0" data-fr="conformité">compliance</span>. <a class="source" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5" target="_blank" rel="noopener">Source: <em>Reuters</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">💼 Tech Sales &amp; GTM</div>
+  <h3>SaaStr grew revenue 60% with 3 humans and 21 <span class="vocab" tabindex="0" data-fr="agents (logiciels autonomes)">agents</span></h3>
+<p>SaaStr says it has gone from 20-plus <span class="vocab" tabindex="0" data-fr="à temps plein">full-time</span> employees and a second office to three humans and 21 AI agents, with revenue <span class="vocab" tabindex="0" data-fr="en hausse d&#x27;environ">up about</span> 60% this year. Two years ago it was <span class="vocab" tabindex="0" data-fr="en contraction">shrinking</span> by 19%. Nobody was <span class="vocab" tabindex="0" data-fr="licencié">fired</span>: people <span class="vocab" tabindex="0" data-fr="sont partis ailleurs">moved on</span> <span class="vocab" tabindex="0" data-fr="au fil du temps">over time</span> and the work was handed to agents <span class="vocab" tabindex="0" data-fr="plutôt que">rather than</span> rehired. For a future seller, it shows how far some teams are pushing agents into daily work. <a class="source" href="https://www.saastr.com/we-grew-revenue-60-this-year-with-3-humans-and-21-agents-what-worked-what-didnt-and-what-changed/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>B2B cold calling is not dead, companies forgot how to do it</h3>
+<p>A Maddyness piece <span class="vocab" tabindex="0" data-fr="soutient">argues</span> that B2B phone <span class="vocab" tabindex="0" data-fr="prospection">prospecting</span> is not dead. <span class="vocab" tabindex="0" data-fr="selon elle">In its view</span>, companies have <span class="vocab" tabindex="0" data-fr="tout simplement">simply</span> forgotten how to talk to their <span class="vocab" tabindex="0" data-fr="prospects (clients potentiels)">prospects</span>. For someone <span class="vocab" tabindex="0" data-fr="qui débute dans">starting in</span> tech sales, the point is that a basic skill can still <span class="vocab" tabindex="0" data-fr="vous distinguer">set you apart</span>. <a class="source" href="https://www.maddyness.com/2026/12/28/prospection-telephonique-b2b-conversation-commerciale/" target="_blank" rel="noopener">Source: <em>Maddyness</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🚀 Startups &amp; VC</div>
+  <h3>2026 <span class="vocab" tabindex="0" data-fr="pulvérisé">smashed</span> startup records, from the biggest IPO to the largest round</h3>
+<p>From the largest IPO to the biggest <span class="vocab" tabindex="0" data-fr="levée de fonds">funding round</span>, investors, founders and startups <span class="vocab" tabindex="0" data-fr="pulvérisé, anéanti">obliterated</span> prior <span class="vocab" tabindex="0" data-fr="records">high marks</span> this year, according to Crunchbase News. For the first time, several startups <span class="vocab" tabindex="0" data-fr="affichaient">carried</span> <span class="vocab" tabindex="0" data-fr="valorisations">valuations</span> that only <span class="vocab" tabindex="0" data-fr="une poignée de">a handful of</span> <span class="vocab" tabindex="0" data-fr="cotées en Bourse">publicly traded</span> companies can <span class="vocab" tabindex="0" data-fr="égaler">rival</span>. The scale shows how much capital is concentrating in a few winners. <a class="source" href="https://news.crunchbase.com/startups/biggest-funding-round-venture-year-ipo-records-2026-data/" target="_blank" rel="noopener">Source: <em>Crunchbase News</em></a></p>
+<h3>French unicorns face a hard <span class="vocab" tabindex="0" data-fr="retour à la réalité">return to earth</span></h3>
+<p>The end of <span class="vocab" tabindex="0" data-fr="argent facile">easy money</span> has <span class="vocab" tabindex="0" data-fr="rebattu les cartes">reshuffled the cards</span> in French Tech, Le Monde reports. Some of its so-called <span class="vocab" tabindex="0" data-fr="pépites">nuggets</span> could now be worth only <span class="vocab" tabindex="0" data-fr="une fraction de">a fraction of</span> their past valuation. Founders and employees holding <span class="vocab" tabindex="0" data-fr="parts, capital">equity</span> in these firms should expect more <span class="vocab" tabindex="0" data-fr="mesurés">sober</span> <span class="vocab" tabindex="0" data-fr="sorties (cessions)">exits</span>. <a class="source" href="https://www.lemonde.fr/economie/article/2026/12/30/dans-la-tech-le-difficile-retour-sur-terre-des-licornes-francaises_6826555_3234.html" target="_blank" rel="noopener">Source: <em>Le Monde Économie</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🏃 Running &amp; Trail Business</div>
+  <h3>Mizuno&#x27;s best <span class="vocab" tabindex="0" data-fr="chaussure de compétition">racing shoe</span> is one you cannot buy</h3>
+<p>Believe in the Run says Mizuno&#x27;s best racing shoe is one the public cannot buy. The brand therefore has a <span class="vocab" tabindex="0" data-fr="remarquable">standout</span> product but <span class="vocab" tabindex="0" data-fr="aucun moyen pour">no way for</span> runners to <span class="vocab" tabindex="0" data-fr="acheter">purchase</span> it. It is a <span class="vocab" tabindex="0" data-fr="rappel">reminder</span> that in performance running, the <span class="vocab" tabindex="0" data-fr="aura">halo</span> of a fast shoe matters <span class="vocab" tabindex="0" data-fr="même sans">even without</span> sales. <a class="source" href="https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-96-review/" target="_blank" rel="noopener">Source: <em>Believe in the Run</em></a></p>
+<h3>Course records at Western States and UTMB top Trail Runner&#x27;s 2026 stories</h3>
+<p>Trail Runner Magazine says its readers&#x27; favourite stories this year reflect an <span class="vocab" tabindex="0" data-fr="goût pour">appetite for</span> excellence, from <span class="vocab" tabindex="0" data-fr="record du parcours">course-record</span> performances at the Western States 100 and UTMB to Rachel Entrekin&#x27;s <span class="vocab" tabindex="0" data-fr="victoire au classement général">overall win</span> at the Cocodona 250. The second theme it <span class="vocab" tabindex="0" data-fr="repère">spots</span> is practical. The <span class="vocab" tabindex="0" data-fr="attrait">pull</span> of <span class="vocab" tabindex="0" data-fr="élite">elite</span> racing remains a strong <span class="vocab" tabindex="0" data-fr="attraction">draw</span> for trail media and brands. <a class="source" href="https://www.trailrunnermag.com/people/news/the-most-popular-trail-runner-stories-of-2026/" target="_blank" rel="noopener">Source: <em>Trail Runner Magazine</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🌍 Geopolitics &amp; Economy</div>
+  <h3>US isolated at the UN after its strikes on Cuba</h3>
+<p><span class="vocab" tabindex="0" data-fr="presque tous">Almost every</span> country on the UN Security Council <span class="vocab" tabindex="0" data-fr="ont condamné">condemned</span> the US strikes on Cuba on Tuesday, <span class="vocab" tabindex="0" data-fr="parfois">at times</span> in <span class="vocab" tabindex="0" data-fr="vifs">sharp</span> terms. <span class="vocab" tabindex="0" data-fr="entouré de">Surrounded by</span> <span class="vocab" tabindex="0" data-fr="alliés">allied</span> Latin American leaders, Donald Trump said in the evening that his government has been <span class="vocab" tabindex="0" data-fr="mener des discussions">holding talks</span> since the attack. The episode shows how little <span class="vocab" tabindex="0" data-fr="couverture diplomatique">diplomatic cover</span> Washington has for the operation. <a class="source" href="https://www.courrierinternational.com/article/geopolitique-les-etats-unis-isoles-a-l-onu-apres-leur-attaque-contre-cuba_298818" target="_blank" rel="noopener">Source: <em>Courrier international</em></a></p>
+<h3>China&#x27;s car market <span class="vocab" tabindex="0" data-fr="cale">stalls</span> while exports <span class="vocab" tabindex="0" data-fr="s&#x27;envolent">surge</span></h3>
+<p>Vehicle sales in China have <span class="vocab" tabindex="0" data-fr="se sont arrêtées net">ground to a halt</span>, <span class="vocab" tabindex="0" data-fr="principalement">mainly</span> because of weak <span class="vocab" tabindex="0" data-fr="consommation des ménages">consumer spending</span>, Le Monde reports. Chinese carmakers are <span class="vocab" tabindex="0" data-fr="tout miser sur">betting everything on</span> exports, which are <span class="vocab" tabindex="0" data-fr="explosent">exploding</span>. For European <span class="vocab" tabindex="0" data-fr="concurrents">rivals</span>, that <span class="vocab" tabindex="0" data-fr="augmente les chances">raises the odds</span> of more pressure from Chinese cars abroad. <a class="source" href="https://www.lemonde.fr/economie/article/2026/12/29/en-chine-l-effondrement-du-marche-automobile-deroute-les-experts_6826257_3234.html" target="_blank" rel="noopener">Source: <em>Le Monde Économie</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🧠 Founders &amp; Strategy</div>
+  <h3>Pernod Ricard <span class="vocab" tabindex="0" data-fr="envisage">weighs</span> a Bombay <span class="vocab" tabindex="0" data-fr="introduction en Bourse">listing</span> of its Indian <span class="vocab" tabindex="0" data-fr="filiale">unit</span></h3>
+<p>Pernod Ricard <span class="vocab" tabindex="0" data-fr="pourrait lever">could raise</span> about one billion euros by listing its Indian subsidiary on the Bombay stock exchange, Challenges reports. The announcement is not yet official and some analysts are <span class="vocab" tabindex="0" data-fr="réticents">reluctant</span>, one <span class="vocab" tabindex="0" data-fr="qualifiant">calling</span> the process a trap. It is an <span class="vocab" tabindex="0" data-fr="quitte ou double">all-or-nothing</span> <span class="vocab" tabindex="0" data-fr="pari">bet</span> on how the market values the group&#x27;s Indian business. <a class="source" href="https://www.challenges.fr/entreprise/un-veritable-traquenard-coter-sa-filiale-indienne-a-la-bourse-de-bombay-le-pari-a-quitte-ou-double-de-pernod-ricard_647830" target="_blank" rel="noopener">Source: <em>Challenges</em></a></p>
+<h3>Apple is seen as the <span class="vocab" tabindex="0" data-fr="valeur refuge">safe haven</span> of the AI era</h3>
+<p>Markets see Apple as a safe haven in the AI era, which brings as many promises as <span class="vocab" tabindex="0" data-fr="inquiétudes">worries</span>, writes Nicolas Chapuis in Le Monde. By <span class="vocab" tabindex="0" data-fr="se tenir à l&#x27;écart de">staying away from</span> the <span class="vocab" tabindex="0" data-fr="colossal">colossal</span> investments AI requires, Apple <span class="vocab" tabindex="0" data-fr="domine">tops</span> the most <span class="vocab" tabindex="0" data-fr="rentables">profitable</span> tech companies on Wall Street. The lesson in strategy is that <span class="vocab" tabindex="0" data-fr="rester en dehors de">sitting out</span> a race can <span class="vocab" tabindex="0" data-fr="payer">pay off</span>. <a class="source" href="https://www.lemonde.fr/idees/article/2026/12/29/apple-represente-aux-yeux-des-marches-la-valeur-refuge-a-l-ere-de-l-ia-qui-charrie-autant-de-promesses-que-d-inquietudes_6826258_3232.html" target="_blank" rel="noopener">Source: <em>Le Monde Économie</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📣 Marketing &amp; Brands</div>
+  <h3>Do celebrity ambassadors still matter in the <span class="vocab" tabindex="0" data-fr="économie des créateurs">creator economy</span>?</h3>
+<p>The Drum asks whether there is still a place for the celebrity <span class="vocab" tabindex="0" data-fr="ambassadeur">ambassador</span> <span class="vocab" tabindex="0" data-fr="à l&#x27;ère de">in the age of</span> the creator economy. The question matters for brands choosing who <span class="vocab" tabindex="0" data-fr="incarne">fronts</span> their <span class="vocab" tabindex="0" data-fr="campagnes">campaigns</span>. For a sports or tech brand, the answer <span class="vocab" tabindex="0" data-fr="détermine">shapes</span> where <span class="vocab" tabindex="0" data-fr="budgets">budgets</span> go. <a class="source" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hDQzFKVWpQeFk5WnZQWGJreElDQ1RJcHNDa0VPVloyTnl3bG9lUVhPWEkya3phcWpkNmdsOU1PN0FKaXkyaE40MzQ1WllIaDBCTVBPT1hPZnZBeFlqakloZnJYZXVmSVV6TUxQV2U2UmtwRkZsQnVuaVgxSmRDZTJ5Q3JpMUY0TFRvSkZ4V241Nm51N2QyeGw5M1REeXlRdjdzT1k2X25adzBzdHd2alR3RjE?oc=5" target="_blank" rel="noopener">Source: <em>The Drum</em></a></p>
+<h3>Five <span class="vocab" tabindex="0" data-fr="contradictions">contradictions</span> defined marketing in 2026, The Drum says</h3>
+<p>The Drum <span class="vocab" tabindex="0" data-fr="énumère">lists</span> five contradictions that defined marketing in 2026, <span class="vocab" tabindex="0" data-fr="sous le titre">under the line</span> &quot;more answers but bigger questions&quot;. The theme is that tools give marketers more data <span class="vocab" tabindex="0" data-fr="alors que">while</span> the strategic choices get <span class="vocab" tabindex="0" data-fr="plus difficiles">harder</span>. For anyone selling to marketers, that <span class="vocab" tabindex="0" data-fr="tension">tension</span> is a useful <span class="vocab" tabindex="0" data-fr="point de départ">starting point</span>. <a class="source" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPa1lJaUE0c2ZWajQ5VVRJYTk4ajZpdWlhWFFaU1hWZ3ZrVFMxWmh3UG94RFlqZ1V6M2hQNER6NG14RG5EWk04X2kwcXpPZmpQSkJHc3JlTzNrdVVJVXNoQlhyRnR3cHhFRjJTeUYxSEJJc3lFRUlJTG02UUxYX1ZpNlg2Zm93WlVVU3V0Q01jcHVIRk5qYk1hZ3JqSW5IY2hCQW1LX1Vtc3Bkdw?oc=5" target="_blank" rel="noopener">Source: <em>The Drum</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🔍 Signal of the Day</div>
+  <p><strong>The Gemini 4 Carbon theft shows the AI race is now also a security race.</strong></p>
+  <p>An attacker <span class="vocab" tabindex="0" data-fr="s&#x27;est introduit dans">got into</span> a Google test environment by exploiting a <span class="vocab" tabindex="0" data-fr="faille">flaw</span> <span class="vocab" tabindex="0" data-fr="lié à">tied to</span> an employee&#x27;s identifier and <span class="vocab" tabindex="0" data-fr="a volé">stole</span> code from Gemini 4 Carbon, the company&#x27;s most powerful AI model. The Financial Times reports that the FBI is investigating, and describes the model as having <span class="vocab" tabindex="0" data-fr="capacités avancées">advanced capabilities</span> in cyber security, coding and scientific reasoning. Google says customer data was not affected but <span class="vocab" tabindex="0" data-fr="est resté flou">has been vague</span> about what was copied.</p><p><span class="vocab" tabindex="0" data-fr="le schéma, c&#x27;est">The pattern is</span> that the most valuable asset of an AI company is no longer only its data or its customers: it is the model code itself. A single <span class="vocab" tabindex="0" data-fr="maillon faible">weak link</span>, here an employee identifier, was <span class="vocab" tabindex="0" data-fr="suffisant pour">enough to</span> open the door. <span class="vocab" tabindex="0" data-fr="pendant ce temps">Meanwhile</span>, the pressure on AI is rising on the political side too, as the CEOs of the biggest AI firms are <span class="vocab" tabindex="0" data-fr="sur le point de">set to</span> face Congress.</p><p>For you, the risk is that enterprise buyers will become more <span class="vocab" tabindex="0" data-fr="exigeants">demanding</span> about security and compliance, which can <span class="vocab" tabindex="0" data-fr="ralentir les contrats">slow deals</span>. The opportunity is that sellers who can speak clearly about security, governance and trust will <span class="vocab" tabindex="0" data-fr="se démarquer">stand out</span> in tech sales. Learn to answer those questions before the prospect asks them.</p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📚 Deep Dives</div>
+  <ul class="dives"><li><p><strong>Tomasz Tunguz: Top 10 Posts of 2026</strong> — A look back at the year&#x27;s <span class="vocab" tabindex="0" data-fr="les plus lus">most-read</span> posts on SaaS <span class="vocab" tabindex="0" data-fr="leaders de catégorie">category winners</span>, software factories and AI harnesses, gross margins in the compute stack, and Anthropic&#x27;s S-1 <span class="vocab" tabindex="0" data-fr="dépôt de dossier">filing</span>. <a href="https://tomtunguz.com/top-10-posts-2026/" target="_blank" rel="noopener">Tomasz Tunguz</a></p></li><li><p><strong>Customers who love you aren&#x27;t proof of <span class="vocab" tabindex="0" data-fr="adéquation produit-marché">product-market fit</span></strong> — An <span class="vocab" tabindex="0" data-fr="tribune">opinion piece</span> using PhonePe&#x27;s founders to show why enthusiasm or a <span class="vocab" tabindex="0" data-fr="projet pilote">pilot</span> is not the same as real product-market fit in fintech. <a href="https://www.eu-startups.com/2026/12/opinion-customers-who-love-you-arent-proof-of-product-market-fit/" target="_blank" rel="noopener">EU-Startups</a></p></li></ul>
+  <p class="footer-note">Sources: Numerama, The Verge, Reuters, SaaStr, Maddyness, Crunchbase News, Le Monde Économie, Believe in the Run, Trail Runner Magazine, Courrier international, Challenges, The Drum, Tomasz Tunguz, EU-Startups — Wednesday, December 30, 2026</p>
+</div></section>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+const track = document.getElementById('track');
+const slides = Array.from(track.querySelectorAll('.slide'));
+const titles = ["⚡ TL;DR", "🤖 AI & Tech", "💼 Tech Sales & GTM", "🚀 Startups & VC", "🏃 Running & Trail Business", "🌍 Geopolitics & Economy", "🧠 Founders & Strategy", "📣 Marketing & Brands", "🔍 Signal of the Day", "📚 Deep Dives"];
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const dotsEl = document.getElementById('dots'), progEl = document.getElementById('prog'), titleEl = document.getElementById('bar-title');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', titles[i] || ('Slide ' + (i + 1)));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  titleEl.textContent = titles[cur] || 'Daily Briefing';
+  slides[cur].scrollTop = 0;
+  hideTip();
+}
+
+// Vocabulaire : la traduction s'affiche au survol (souris) ou au toucher (téléphone)
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.innerHTML = '<b>FR</b>';
+  tip.appendChild(document.createTextNode(el.dataset.fr));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let top = r.top - h - 8;
+  if (top < 52) top = r.bottom + 8;
+  tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = top + 'px';
+  el.classList.add('on');
+  tipFor = el;
+}
+function hideTip() {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.style.display = 'none';
+  tipFor = null;
+}
+document.querySelectorAll('.vocab').forEach(el => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+});
+document.addEventListener('click', hideTip);
+slides.forEach(s => s.addEventListener('scroll', hideTip, {passive: true}));
+window.addEventListener('resize', hideTip);
+prevBtn.onclick = () => goTo(cur - 1);
+nextBtn.onclick = () => goTo(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(cur + 1);
+  if (e.key === 'ArrowLeft') goTo(cur - 1);
+});
+
+let tx = 0, ty = 0;
+track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+}, {passive: true});
+
+goTo(0);
+</script>
+</body>
+</html>
