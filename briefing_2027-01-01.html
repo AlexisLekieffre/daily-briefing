@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Briefing · 2027-01-01</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1a1a1a;--muted:#666;--accent:#1a4f8f;--sec:#f0efe9;--border:#e0ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);height:100vh;height:100dvh;overflow:hidden}
+
+.bar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.bar-title{font-size:13px;font-weight:600;opacity:.75}
+.bar-actions{display:flex;gap:6px}
+.bar button{border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.progress{position:fixed;top:44px;left:0;height:2px;background:var(--accent);transition:width .3s;z-index:100}
+
+.viewport{position:fixed;top:44px;left:0;right:0;bottom:56px;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:28px 32px 24px}
+.slide-inner{max-width:720px;margin:0 auto}
+
+.slide-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.slide h3{font-size:15px;font-weight:700;margin:20px 0 5px;line-height:1.35}
+.slide h3:first-of-type{margin-top:0}
+.slide p{font-size:14px;line-height:1.6;margin-bottom:10px}
+.slide a{color:var(--accent);text-decoration:none}
+.slide a:hover{text-decoration:underline}
+.slide em{color:var(--muted);font-style:italic}
+.source{white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+
+.cover .slide-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover .date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.cover h1{font-size:26px;font-weight:700;border-bottom:2px solid var(--fg);padding-bottom:10px;margin-bottom:20px}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.cover ul{list-style:none;margin-bottom:18px}
+.cover li{font-size:14px;line-height:1.65;margin-bottom:8px;padding-left:16px;position:relative}
+.cover li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.dives{list-style:none}
+.dives li{margin-bottom:14px}
+.dives p{margin-bottom:0}
+.footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+.vocab{text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.vocab:hover,.vocab.on{background:#e6eef8}
+.vocab:focus{outline:none}
+.tip{position:fixed;display:none;z-index:200;max-width:260px;background:#1a1a1a;color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.tip b{font-weight:600;color:#9cc2f0;margin-right:6px;font-size:11px;letter-spacing:.05em}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:16px;height:16px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s,transform .2s}
+.dot.active::after{background:var(--accent);transform:scale(1.35)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:var(--sec)}
+.nav-btn:disabled{opacity:.25;cursor:default}
+
+@media (max-width:520px){.slide{padding:22px 20px 20px}.cover h1{font-size:23px}}
+
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .bar,.nav,.progress,.tip{display:none!important}
+  .vocab::after{content:" (" attr(data-fr) ")";font-style:italic;color:#555}
+  .viewport{position:static;overflow:visible}
+  .track{display:block;transform:none!important}
+  .slide{height:auto;overflow:visible;padding:0 0 18px;break-inside:avoid-page}
+  .cover .slide-inner{min-height:0}
+  .slide a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="bar-title" id="bar-title">Daily Briefing</span>
+  <div class="bar-actions">
+    <button onclick="window.print()" title="Print" aria-label="Print">🖨️</button>
+  </div>
+</div>
+<div class="progress" id="prog"></div>
+
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover"><div class="slide-inner">
+  <div class="date">Friday, January 1, 2027</div>
+  <h1>Daily Briefing</h1>
+  <div class="label">📊 Macro trends</div>
+  <ul><li><strong>AI growth now depends on electricity and customer trust, not only on models.</strong> Meta&#x27;s Louisiana project needs three new <span class="vocab" tabindex="0" data-fr="centrales à gaz">gas plants</span>, while Anthropic is <span class="vocab" tabindex="0" data-fr="en train d&#x27;auditer">auditing</span> its data practices after privacy incidents. Both stories show that <span class="vocab" tabindex="0" data-fr="passer à l&#x27;échelle">scaling</span> AI depends on <span class="vocab" tabindex="0" data-fr="alimentation en électricité">power supply</span> and on trust <span class="vocab" tabindex="0" data-fr="autant que">as much as</span> on technology. For a future tech seller, being able to speak to both will <span class="vocab" tabindex="0" data-fr="compter">matter</span> in <span class="vocab" tabindex="0" data-fr="contrats">deals</span>.</li><li><strong>Companies are <span class="vocab" tabindex="0" data-fr="dégraisser, réduire">trimming down</span> to fewer, <span class="vocab" tabindex="0" data-fr="plus affûtés, plus précis">sharper</span> <span class="vocab" tabindex="0" data-fr="paris">bets</span> as AI <span class="vocab" tabindex="0" data-fr="remodèle">reshapes</span> go-to-market.</strong> SaaStr cut its agents from 30 to 21 while revenue rose 60%, and founders are <span class="vocab" tabindex="0" data-fr="se précipitent">rushing</span> to refound around AI agents and new pricing. <span class="vocab" tabindex="0" data-fr="pendant ce temps">Meanwhile</span> Figma shows that 43% growth does not protect a share price that has fallen 64%. The implication is that results and focus now <span class="vocab" tabindex="0" data-fr="comptent plus que">count for more than</span> the number of AI features.</li></ul>
+  <div class="label">🗞 Top stories</div>
+  <ul><li>Trump <span class="vocab" tabindex="0" data-fr="prévoit">plans</span> 35% tariff on Canadian cars, <span class="vocab" tabindex="0" data-fr="aggravant">escalating</span> trade war.</li><li>Anthropic to audit data practices and <span class="vocab" tabindex="0" data-fr="liens avec les fournisseurs">vendor ties</span> after <span class="vocab" tabindex="0" data-fr="incidents liés à la vie privée">privacy incidents</span>.</li><li>Iran says it is ready for war as Trump <span class="vocab" tabindex="0" data-fr="évalue">weighs</span> <span class="vocab" tabindex="0" data-fr="frappes">strikes</span>.</li></ul>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🤖 AI &amp; Tech</div>
+  <h3>Anthropic to audit data practices and <span class="vocab" tabindex="0" data-fr="liens avec les fournisseurs">vendor ties</span> after <span class="vocab" tabindex="0" data-fr="incidents liés à la vie privée">privacy incidents</span></h3>
+<p>Anthropic will audit its data practices and its ties to vendors after privacy incidents, Reuters reports. The move <span class="vocab" tabindex="0" data-fr="fait suite à">follows</span> the apology the company <span class="vocab" tabindex="0" data-fr="présenté, publié">issued</span> over a <span class="vocab" tabindex="0" data-fr="mouchard caché">hidden tracker</span> in Claude. For a reader who will sell software to businesses, it shows how quickly trust in a <span class="vocab" tabindex="0" data-fr="fournisseur">supplier</span> can become a <span class="vocab" tabindex="0" data-fr="critère d&#x27;achat">buying criterion</span>. <a class="source" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPaDBkVGJhR2kyXzlsWGZ2RFJKVmw0ek9nUjRMX0hpTkRfMm40LU9TT2RIVjFBVlVERUxWenFFb2tHX3JyX0hteXpXSnRHTGN3TDF0TWY0Tmt4ZGllT3k0b2J0elphQzVhWGlQLXRodVdQcTAtTjB2ZVRqbHZrSk9GZ3JhUzFPU2doaUJic0RNRWljelN4M0ZvSV9IU1pwSmtyNGpwQTh5SkhoSFlCQWdMWg?oc=5" target="_blank" rel="noopener">Source: <em>Reuters</em></a></p>
+<h3>Meta&#x27;s Louisiana AI data center shows 2026&#x27;s biggest <span class="vocab" tabindex="0" data-fr="coup de force (jeu de mots avec l&#x27;électricité)">power play</span></h3>
+<p>At the start of the year, Meta&#x27;s new AI data center in <span class="vocab" tabindex="0" data-fr="rural, en zone isolée">rural</span> Louisiana was expected to <span class="vocab" tabindex="0" data-fr="consommer">consume</span> <span class="vocab" tabindex="0" data-fr="le triple de">triple</span> the electricity that New Orleans uses annually. Local <span class="vocab" tabindex="0" data-fr="compagnie d&#x27;énergie">utility</span> Entergy intended to build three new <span class="vocab" tabindex="0" data-fr="centrales à gaz">gas plants</span> to <span class="vocab" tabindex="0" data-fr="répondre aux besoins en énergie">meet the energy demands</span> of the $27 billion project. The Verge calls it 2026&#x27;s biggest power play, a sign that electricity has become a central question for AI expansion. <a class="source" href="https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids" target="_blank" rel="noopener">Source: <em>The Verge</em></a></p>
+<h3>FAA could take <span class="vocab" tabindex="0" data-fr="jusqu&#x27;à">up to</span> 10% <span class="vocab" tabindex="0" data-fr="participation au capital">stake</span> in air traffic AI startup</h3>
+<p>The FAA already pays an AI startup to help <span class="vocab" tabindex="0" data-fr="démêler, désengorger">untangle</span> air traffic, and it now <span class="vocab" tabindex="0" data-fr="a la possibilité de">has a shot at</span> owning up to 10% of the company. The US government is <span class="vocab" tabindex="0" data-fr="glisser, caser à la dernière minute">squeezing in</span> one more startup stake before 2027. It shows the state acting as an investor <span class="vocab" tabindex="0" data-fr="ainsi que">as well as</span> a customer. <a class="source" href="https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">💼 Tech Sales &amp; GTM</div>
+  <h3>Figma at $1.5 billion in revenue: 43% growth, 131% <span class="vocab" tabindex="0" data-fr="taux de rétention net des revenus">NRR</span>, stock down 64%</h3>
+<p>Figma&#x27;s Q3 2026 revenue grew 43% to $391.4 million, $16.4 million above the <span class="vocab" tabindex="0" data-fr="haut de la fourchette">high end</span> of its own <span class="vocab" tabindex="0" data-fr="prévisions officielles de l&#x27;entreprise">guidance</span>. The full-year <span class="vocab" tabindex="0" data-fr="perspectives">outlook</span> went up $33 million to $1.497B-$1.499B, and <span class="vocab" tabindex="0" data-fr="hors normes comptables GAAP">non-GAAP</span> operating margin <span class="vocab" tabindex="0" data-fr="s&#x27;est établie à">came in at</span> 12%, against 6.1% expected by analysts. <span class="vocab" tabindex="0" data-fr="pourtant">Yet</span> the stock is down 64% this year, <span class="vocab" tabindex="0" data-fr="un rappel que">a reminder that</span> strong numbers do not guarantee a strong share price. <a class="source" href="https://www.saastr.com/5-interesting-learnings-from-figma-at-1-5-billion-in-revenue-43-growth-131-nrr-and-a-stock-below-its-33-ipo-price/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>SaaStr cut its AI agents from 30 to 21 as revenue rose 60%</h3>
+<p>SaaStr says its revenue is up 60% in 2026 and 81% of its <span class="vocab" tabindex="0" data-fr="sponsors, annonceurs">sponsors</span> are new. Its AI agent count <span class="vocab" tabindex="0" data-fr="a atteint">hit</span> 30 and <span class="vocab" tabindex="0" data-fr="finit l&#x27;année à">ends the year at</span> 21, with six <span class="vocab" tabindex="0" data-fr="portent l&#x27;essentiel de la charge">carrying most of the load</span>. It <span class="vocab" tabindex="0" data-fr="en a fait plus">got more done</span> with <span class="vocab" tabindex="0" data-fr="moins de">fewer</span> agents, a useful test for any team <span class="vocab" tabindex="0" data-fr="déployer">rolling out</span> AI in sales. <a class="source" href="https://www.saastr.com/a-big-year-for-saastr-ai-what-we-got-done-in-2026-revenue-up-60-30-agents-cut-to-21-and-81-new-sponsors/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>AI agents will pick your <span class="vocab" tabindex="0" data-fr="fournisseurs, vendeurs">vendors</span>, and most sellers are not ready</h3>
+<p>At an event with more than 100 <span class="vocab" tabindex="0" data-fr="go-to-market, mise sur le marché">GTM</span> leaders, SaaStr asked its AI VP of Revenue, <span class="vocab" tabindex="0" data-fr="en direct">live</span>, whether to buy Granola, with Granola&#x27;s VP of Sales <span class="vocab" tabindex="0" data-fr="assis à côté de">sitting next to</span> it. The agent&#x27;s answer: good product, <span class="vocab" tabindex="0" data-fr="aucun bot ne rejoint l&#x27;appel">no bot joins the call</span>, and it <span class="vocab" tabindex="0" data-fr="fonctionne bien pour">works well for</span> in-person meetings. SaaStr argues most vendors are not ready for buying decisions <span class="vocab" tabindex="0" data-fr="influencées par">shaped by</span> agents, which changes how sellers must present their product. <a class="source" href="https://www.saastr.com/your-agents-will-pick-your-next-vendors-most-vendors-arent-ready/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🚀 Startups &amp; VC</div>
+  <h3>Nearly 190 new <span class="vocab" tabindex="0" data-fr="licornes (startups valorisées plus d&#x27;1 Md$)">unicorns</span> were <span class="vocab" tabindex="0" data-fr="créées, frappées">minted</span> in 2026, driven by AI</h3>
+<p>Nearly 190 startups became unicorns in 2026, as AI <span class="vocab" tabindex="0" data-fr="a déclenché">ignited</span> an investor <span class="vocab" tabindex="0" data-fr="frénésie">frenzy</span> and more companies <span class="vocab" tabindex="0" data-fr="franchi le seuil">crossed the line</span> every month. TechCrunch has published the full list. For a reader <span class="vocab" tabindex="0" data-fr="qui se lance dans">heading into</span> tech sales, it is a map of <span class="vocab" tabindex="0" data-fr="à forte croissance">fast-growing</span> potential customers and employers. <a class="source" href="https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/" target="_blank" rel="noopener">Source: <em>TechCrunch</em></a></p>
+<h3>SD Worx <span class="vocab" tabindex="0" data-fr="rachète">acquires</span> Cologne-based AI <span class="vocab" tabindex="0" data-fr="main-d&#x27;œuvre, effectifs">workforce</span> analytics startup peopleIX</h3>
+<p>Belgium&#x27;s SD Worx, a European <span class="vocab" tabindex="0" data-fr="prestataire, fournisseur">provider</span> of HR, pay and time solutions, has acquired peopleIX, a Cologne-based AI-native people intelligence company. Financial <span class="vocab" tabindex="0" data-fr="les conditions n&#x27;ont pas été dévoilées">terms were not disclosed</span>, and peopleIX, which <span class="vocab" tabindex="0" data-fr="a levé (des fonds)">raised</span> €2.3 million in March 2025, <span class="vocab" tabindex="0" data-fr="continuera à fonctionner">will continue to operate</span>. It shows an established provider buying AI capabilities <span class="vocab" tabindex="0" data-fr="plutôt que">rather than</span> building them. <a class="source" href="https://www.eu-startups.com/2026/12/belgiums-sd-worx-acquires-cologne-based-ai-workforce-analytics-startup-peopleix/" target="_blank" rel="noopener">Source: <em>EU-Startups</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🏃 Running &amp; Trail Business</div>
+  <h3>ASICS India revenue grows 42.3% in <span class="vocab" tabindex="0" data-fr="exercice fiscal 2026">FY26</span> as running drives demand</h3>
+<p>ASICS says its revenue in India grew 42.3% in fiscal 2026, with running <span class="vocab" tabindex="0" data-fr="tire la demande">driving demand</span>. Its <span class="vocab" tabindex="0" data-fr="réseau de magasins">retail network</span> <span class="vocab" tabindex="0" data-fr="a atteint">has reached</span> 156 stores in the country. The figures <span class="vocab" tabindex="0" data-fr="laissent penser">suggest</span> India is a <span class="vocab" tabindex="0" data-fr="marché en forte croissance">fast-growing market</span> for running brands. <a class="source" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPS29hbDJMX3JYSGxTUUh0UDc2b3JyWkxDckRSdDR3OFRUTWJ3bHNwS3g5cFhtUkhvUF84TzVXRVU4VFBuQUJwZzRnem1NRHJ3TXc0R2FfbTRrZlByT2dqbWVyNDdDMndFazJrR0VhUkJfWUZsWnI4Rm5UY09mYXk0UHI3bHFfYURaX3pMQmtYMVJHTkMzLUE?oc=5" target="_blank" rel="noopener">Source: <em>Veille marques (EN)</em></a></p>
+<h3>Mizuno&#x27;s $200 <span class="vocab" tabindex="0" data-fr="jour de course">race day</span> shoe leaves reviewers unsure who it <span class="vocab" tabindex="0" data-fr="convient à">suits</span></h3>
+<p>Believe in the Run says it is <span class="vocab" tabindex="0" data-fr="pas vraiment certain">not really sure</span> who should run in Mizuno&#x27;s $200 race day shoe. The headline alone does not say why, but it <span class="vocab" tabindex="0" data-fr="jette un doute sur">puts a question mark over</span> who the shoe is <span class="vocab" tabindex="0" data-fr="destinée à">aimed at</span>. It is a reminder of how hard <span class="vocab" tabindex="0" data-fr="prix haut de gamme">premium pricing</span> can be in performance footwear. <a class="source" href="https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-racer-review/" target="_blank" rel="noopener">Source: <em>Believe in the Run</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🌍 Geopolitics &amp; Economy</div>
+  <h3>Trump plans 35% tariff on Canadian vehicles and parts, escalating trade war</h3>
+<p>President Trump said he <span class="vocab" tabindex="0" data-fr="prévoit de">plans to</span> raise <span class="vocab" tabindex="0" data-fr="droits de douane">tariffs</span> on Canadian-made vehicles and auto parts to 35%, a major <span class="vocab" tabindex="0" data-fr="escalade">escalation</span> between two <span class="vocab" tabindex="0" data-fr="alliés">allies</span>. The move would <span class="vocab" tabindex="0" data-fr="bouleverser">upend</span> <span class="vocab" tabindex="0" data-fr="chaînes d&#x27;approvisionnement">supply chains</span> in one of North America&#x27;s most important industries. Guardian coverage describes it as <span class="vocab" tabindex="0" data-fr="rallumant">reigniting</span> the trade war. <a class="source" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQM1JQc3pBQjZ4cjVXazd4ZFJfUktsMUhyMHZDMDlwVzdBUXZjdjJpT29OQVZLTnlWZ2pKT1pDQW5UX2N2YVdjZDhqdnBpZVVNRC1HeWZEcEZjSE13U0lJSmdRUzhxRmktXy04Zmx0M3hFa2VFM19hWGhEWHQ2cTZJd2ctRkxwNjB1Y1VlQ19MZkNHRHg4Y3c?oc=5" data-orig="https://www.bloomberg.com/news/articles/2026-12-31/trump-plans-35-tariff-on-canadian-vehicles-and-parts" target="_blank" rel="noopener">Source: <em>Bloomberg Politics</em> · read on <em>The Guardian</em></a></p>
+<h3>Iran says it is ready for <span class="vocab" tabindex="0" data-fr="renouvelée, relancée">renewed</span> war as Trump <span class="vocab" tabindex="0" data-fr="évalue, pèse">weighs</span> new strikes</h3>
+<p>Iran says it is ready for a <span class="vocab" tabindex="0" data-fr="reprise">resumption</span> of the war while Trump is reported to be considering new strikes. US media reported a meeting on the subject on Wednesday between the president and his <span class="vocab" tabindex="0" data-fr="proches conseillers">closest advisers</span> at Mar-a-Lago, <span class="vocab" tabindex="0" data-fr="sans aucune décision">without any decision</span>. On Thursday Trump said nothing was <span class="vocab" tabindex="0" data-fr="imminent(e)">imminent</span>, so the risk of renewed fighting <span class="vocab" tabindex="0" data-fr="reste ouvert">remains open</span>. <a class="source" href="https://www.courrierinternational.com/article/geopolitique-l-iran-se-dit-pret-a-une-reprise-de-la-guerre-alors-que-trump-envisagerait-de-nouvelles-frappes_299148" target="_blank" rel="noopener">Source: <em>Courrier international</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🧠 Founders &amp; Strategy</div>
+  <h3>Founders &#x27;<span class="vocab" tabindex="0" data-fr="refonder">refounding</span>&#x27; their companies for 2027 are already very late</h3>
+<p>In the past 60 days, more founders and CEOs have said they are refounding their company than in the prior two years <span class="vocab" tabindex="0" data-fr="au total">combined</span>. Q1 2027 <span class="vocab" tabindex="0" data-fr="présentations au conseil d&#x27;administration">board decks</span> now <span class="vocab" tabindex="0" data-fr="comportent">carry</span> a new slide, a new strategy <span class="vocab" tabindex="0" data-fr="séminaire hors les murs">offsite</span>, a new AI agent product and new pricing. SaaStr calls it the right decision but <span class="vocab" tabindex="0" data-fr="avertit">warns</span> that, <span class="vocab" tabindex="0" data-fr="vu le calendrier">given the calendar</span>, they are very late. <a class="source" href="https://www.saastr.com/many-of-you-are-refounding-your-company-in-early-2027-thats-great-but-youre-very-very-late/" target="_blank" rel="noopener">Source: <em>SaaStr</em></a></p>
+<h3>Kering CEO apologises after video calls customers &#x27;<span class="vocab" tabindex="0" data-fr="vaches à lait">cash cows</span>&#x27; and &#x27;crazy&#x27;</h3>
+<p>Kering <span class="vocab" tabindex="0" data-fr="directeur général">chief executive</span> Luca de Meo <span class="vocab" tabindex="0" data-fr="s&#x27;est excusé">apologised</span> in a LinkedIn video after <span class="vocab" tabindex="0" data-fr="extraits">extracts</span> from an internal assembly, in which he called customers cash cows and crazy, were published. The <span class="vocab" tabindex="0" data-fr="polémique">row</span> shows how a leader&#x27;s words can <span class="vocab" tabindex="0" data-fr="sortir de la salle">travel beyond the room</span>. It is a lesson in how fast an internal <span class="vocab" tabindex="0" data-fr="propos, remarque">remark</span> becomes a public crisis. <a class="source" href="https://www.lemonde.fr/economie/video/2026/12/31/polemique-chez-kering-apres-la-diffusion-d-une-video-ou-luca-de-meo-traite-ses-clients-de-vaches-a-lait-et-de-fous_6827008_3234.html" target="_blank" rel="noopener">Source: <em>Le Monde Économie</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📣 Marketing &amp; Brands</div>
+  <h3>OpenAI <span class="vocab" tabindex="0" data-fr="parodie">parodies</span> Anthropic&#x27;s apology to <span class="vocab" tabindex="0" data-fr="séduire">woo</span> disappointed Claude users</h3>
+<p>Two days after Anthropic&#x27;s apology over a hidden tracker in Claude, an OpenAI executive <span class="vocab" tabindex="0" data-fr="a repris">reused</span> its wording to promote OpenAI&#x27;s products. The <span class="vocab" tabindex="0" data-fr="coup médiatique">stunt</span> ended with an announcement that Codex usage counters would be <span class="vocab" tabindex="0" data-fr="remis à zéro">reset</span> again. It is a <span class="vocab" tabindex="0" data-fr="calculé">calculated</span> example of a brand using a rival&#x27;s <span class="vocab" tabindex="0" data-fr="revers">setback</span> to <span class="vocab" tabindex="0" data-fr="convaincre, conquérir">win over</span> customers. <a class="source" href="https://www.numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+<h3>Harry Potter series <span class="vocab" tabindex="0" data-fr="fait grimper">lifts</span> HBO Max <span class="vocab" tabindex="0" data-fr="inscriptions">sign-ups</span> by up to 423% in a weekend</h3>
+<p>The Harry Potter series launched on HBO Max on 25 December 2026. Data from the <span class="vocab" tabindex="0" data-fr="abonnement partagé">co-subscription</span> platform Spliiit shows HBO Max subscriptions made through its service <span class="vocab" tabindex="0" data-fr="ont bondi">jumped</span> 423% over the Christmas weekend. One content launch can <span class="vocab" tabindex="0" data-fr="provoquer">drive</span> a sharp <span class="vocab" tabindex="0" data-fr="pic">spike</span> in demand, and Spliiit reads it as a market moving towards <span class="vocab" tabindex="0" data-fr="consommation réactive (achat sur le moment)">reactive consumption</span>. <a class="source" href="https://www.numerama.com/pop-culture/2411183-le-marche-soriente-vers-une-consommation-reactive-harry-potter-sur-hbo-max-fait-jusqua-423-dinscriptions-en-un-seul-week-end.html" target="_blank" rel="noopener">Source: <em>Numerama</em></a></p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">🔍 Signal of the Day</div>
+  <p><strong>Trust, not just capability, is now the battleground for AI vendors.</strong></p>
+  <p>Two days after Anthropic <span class="vocab" tabindex="0" data-fr="s&#x27;est excusé">apologised</span> for a <span class="vocab" tabindex="0" data-fr="mouchard caché">hidden tracker</span> in Claude, Reuters reports that the company will <span class="vocab" tabindex="0" data-fr="auditer (mot identique, mais ici au sens de contrôle)">audit</span> its data practices and <span class="vocab" tabindex="0" data-fr="liens avec les fournisseurs">vendor ties</span> after <span class="vocab" tabindex="0" data-fr="incidents liés à la vie privée">privacy incidents</span>. OpenAI <span class="vocab" tabindex="0" data-fr="n&#x27;a pas perdu de temps">wasted no time</span>: an executive <span class="vocab" tabindex="0" data-fr="a repris">reused</span> the wording of the apology to <span class="vocab" tabindex="0" data-fr="présenter, vendre">pitch</span> its own products, ending with another <span class="vocab" tabindex="0" data-fr="remise à zéro">reset</span> of Codex usage counters.</p><p>The pattern is that AI tools now sit inside daily work, so a privacy failure is no longer a technical <span class="vocab" tabindex="0" data-fr="simple note de bas de page">footnote</span> but a competitive event. Rivals treat each other&#x27;s <span class="vocab" tabindex="0" data-fr="revers">setbacks</span> as marketing openings, and the episode, nicknamed Umber Finch, shows how fast such a story can <span class="vocab" tabindex="0" data-fr="se dérouler">unfold</span>.</p><p>For you, about to sell technology to businesses, the risk is that buyers will ask harder questions about <span class="vocab" tabindex="0" data-fr="traitement des données">data handling</span> and suppliers&#x27; partners before they sign. The opportunity is that a salesperson who can speak clearly about security and vendor <span class="vocab" tabindex="0" data-fr="supervision">oversight</span> will <span class="vocab" tabindex="0" data-fr="se démarquer">stand out</span>.</p>
+</div></section>
+<section class="slide"><div class="slide-inner">
+  <div class="slide-header">📚 Deep Dives</div>
+  <ul class="dives"><li><p><strong>The era of software singularity has arrived</strong> — A piece by the <span class="vocab" tabindex="0" data-fr="responsable de">head of</span> Claude Code at Anthropic on <span class="vocab" tabindex="0" data-fr="ce qui change vraiment">what is really changing</span> with AI. <a href="https://legrandcontinent.eu/fr/2026/12/31/lere-de-la-singularite-logicielle-est-arrivee/" target="_blank" rel="noopener">Le Grand Continent</a></p></li><li><p><strong>AI: the forecasts that missed in 2026</strong> — Le Grand Continent checks whether the predictions that AI would <span class="vocab" tabindex="0" data-fr="faire éclater">burst</span> the biggest stock market <span class="vocab" tabindex="0" data-fr="bulle">bubble</span>, make millions of workers obsolete and <span class="vocab" tabindex="0" data-fr="dépasser">surpass</span> human intelligence <span class="vocab" tabindex="0" data-fr="se sont réalisées">came true</span>. <a href="https://legrandcontinent.eu/fr/2026/12/31/ia-les-previsions-manquees-de-2026/" target="_blank" rel="noopener">Le Grand Continent</a></p></li></ul>
+  <p class="footer-note">Sources: Reuters, The Verge, TechCrunch, SaaStr, EU-Startups, Veille marques (EN), Believe in the Run, Bloomberg Politics, The Guardian, Courrier international, Le Monde Économie, Numerama, Le Grand Continent — Friday, January 1, 2027</p>
+</div></section>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide" disabled>&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+const track = document.getElementById('track');
+const slides = Array.from(track.querySelectorAll('.slide'));
+const titles = ["⚡ TL;DR", "🤖 AI & Tech", "💼 Tech Sales & GTM", "🚀 Startups & VC", "🏃 Running & Trail Business", "🌍 Geopolitics & Economy", "🧠 Founders & Strategy", "📣 Marketing & Brands", "🔍 Signal of the Day", "📚 Deep Dives"];
+const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+const dotsEl = document.getElementById('dots'), progEl = document.getElementById('prog'), titleEl = document.getElementById('bar-title');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', titles[i] || ('Slide ' + (i + 1)));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === slides.length - 1;
+  progEl.style.width = ((cur + 1) / slides.length * 100) + '%';
+  titleEl.textContent = titles[cur] || 'Daily Briefing';
+  slides[cur].scrollTop = 0;
+  hideTip();
+}
+
+// Vocabulaire : la traduction s'affiche au survol (souris) ou au toucher (téléphone)
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'tooltip');
+document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.innerHTML = '<b>FR</b>';
+  tip.appendChild(document.createTextNode(el.dataset.fr));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let top = r.top - h - 8;
+  if (top < 52) top = r.bottom + 8;
+  tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = top + 'px';
+  el.classList.add('on');
+  tipFor = el;
+}
+function hideTip() {
+  if (tipFor) tipFor.classList.remove('on');
+  tip.style.display = 'none';
+  tipFor = null;
+}
+document.querySelectorAll('.vocab').forEach(el => {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  el.addEventListener('focus', () => showTip(el));
+  el.addEventListener('click', e => { e.stopPropagation(); showTip(el); });
+});
+document.addEventListener('click', hideTip);
+slides.forEach(s => s.addEventListener('scroll', hideTip, {passive: true}));
+window.addEventListener('resize', hideTip);
+prevBtn.onclick = () => goTo(cur - 1);
+nextBtn.onclick = () => goTo(cur + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(cur + 1);
+  if (e.key === 'ArrowLeft') goTo(cur - 1);
+});
+
+let tx = 0, ty = 0;
+track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+}, {passive: true});
+
+goTo(0);
+</script>
+</body>
+</html>
